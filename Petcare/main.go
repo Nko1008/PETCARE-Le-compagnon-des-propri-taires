@@ -1,0 +1,31 @@
+
+package main
+
+import (
+	"fmt"
+	"html/template"
+	"net/http"
+)
+
+func accueil(w http.ResponseWriter, r *http.Request) {
+	tmpl, err := template.ParseFiles("templates/accueil.html")
+	if err != nil {
+		http.Error(w, "Erreur lors du chargement de la page", http.StatusInternalServerError)
+		return
+	}
+
+	tmpl.Execute(w, nil)
+}
+
+func main() {
+	http.HandleFunc("/", accueil)
+
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+
+	fmt.Println("PETCARE démarre sur http://localhost:8080")
+
+	err := http.ListenAndServe(":8080", nil)
+	if err != nil {
+		fmt.Println("Erreur serveur :", err)
+	}
+}
