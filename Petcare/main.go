@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"html/template"
 	"net/http"
+
+	"petcare/handlers"
 )
 
 func accueil(w http.ResponseWriter, r *http.Request) {
@@ -19,6 +21,8 @@ func accueil(w http.ResponseWriter, r *http.Request) {
 
 func main() {
 	http.HandleFunc("/", accueil)
+	http.HandleFunc("/chiens", handlers.Chiens)
+	http.HandleFunc("/chien", handlers.DetailChien)
 
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 

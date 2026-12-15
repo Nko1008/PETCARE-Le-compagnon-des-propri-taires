@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Name}} - PETCARE</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>PETCARE 🐾</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/chiens">Chiens</a>
+            <a href="/chats">Chats</a>
+        </nav>
+    </header>
+
+    <main class="detail-chien">
+
+        <a href="/chiens" class="retour-catalogue">← Retour au catalogue</a>
+
+        <section class="detail-contenu">
+
+            <div class="detail-image">
+                {{if .Image.URL}}
+                    <img src="{{.Image.URL}}" alt="{{.Name}}">
+                {{else}}
+                    <div class="image-indisponible">🐕</div>
+                {{end}}
+            </div>
+
+            <div class="detail-informations">
+                <p class="surtitre">DÉCOUVRIR LA RACE</p>
+                <h2>{{.Name}}</h2>
+
+                {{if .Description}}
+                    <p class="detail-description">{{.Description}}</p>
+                {{else if .Temperament}}
+                    <p class="detail-description">{{.Temperament}}</p>
+                {{else}}
+                    <p class="detail-description">Les informations de présentation ne sont pas disponibles.</p>
+                {{end}}
+
+                <div class="detail-caracteristiques">
+                    <div>
+                        <span>Origine</span>
+                        <strong>{{if .Origin}}{{.Origin}}{{else}}Non renseignée{{end}}</strong>
+                    </div>
+                    <div>
+                        <span>Groupe</span>
+                        <strong>{{if .BreedGroup}}{{.BreedGroup}}{{else}}Non renseigné{{end}}</strong>
+                    </div>
+                    <div>
+                        <span>Poids</span>
+                        <strong>{{if .Weight.Metric}}{{.Weight.Metric}} kg{{else}}Non renseigné{{end}}</strong>
+                    </div>
+                    <div>
+                        <span>Taille</span>
+                        <strong>{{if .Height.Metric}}{{.Height.Metric}} cm{{else}}Non renseignée{{end}}</strong>
+                    </div>
+                    <div>
+                        <span>Espérance de vie</span>
+                        <strong>{{if .LifeSpan}}{{.LifeSpan}}{{else}}Non renseignée{{end}}</strong>
+                    </div>
+                    <div>
+                        <span>Rôle d'origine</span>
+                        <strong>{{if .BredFor}}{{.BredFor}}{{else}}Non renseigné{{end}}</strong>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="detail-sections">
+
+            {{if .Temperament}}
+            <article class="detail-bloc">
+                <p class="surtitre">PERSONNALITÉ</p>
+                <h3>Son caractère</h3>
+                <p>{{.Temperament}}</p>
+            </article>
+            {{end}}
+
+            {{if or .FamilyFriendly .GoodWithOtherDogsContext .BarkingCharacteristics}}
+            <article class="detail-bloc">
+                <p class="surtitre">COMPORTEMENT</p>
+                <h3>La vie au quotidien</h3>
+
+                {{if .FamilyFriendly}}
+                    <p><strong>Vie en famille :</strong> {{.FamilyFriendly}}</p>
+                {{end}}
+
+                {{if .GoodWithOtherDogsContext}}
+                    <p><strong>Relation avec les autres chiens :</strong> {{.GoodWithOtherDogsContext}}</p>
+                {{end}}
+
+                {{if .BarkingCharacteristics}}
+                    <p><strong>Aboiements :</strong> {{.BarkingCharacteristics}}</p>
+                {{end}}
+            </article>
+            {{end}}
+
+            {{if or .PerfectFor .DailyExerciseTimeMinutes .ExerciseType .EnergyLevel}}
+            <article class="detail-bloc">
+                <p class="surtitre">MODE DE VIE</p>
+                <h3>Ses besoins</h3>
+
+                {{if .PerfectFor}}
+                    <p><strong>Environnement adapté :</strong> {{.PerfectFor}}</p>
+                {{end}}
+
+                {{if .DailyExerciseTimeMinutes}}
+                    <p><strong>Activité physique quotidienne :</strong> {{.DailyExerciseTimeMinutes}} minutes</p>
+                {{end}}
+
+                {{if .ExerciseType}}
+                    <p><strong>Activités recommandées :</strong> {{.ExerciseType}}</p>
+                {{end}}
+
+                {{if gt .EnergyLevel 0}}
+                    <p><strong>Niveau d'énergie :</strong> {{.EnergyLevel}} / 5</p>
+                {{end}}
+            </article>
+            {{end}}
+
+            {{if or .GroomingType .SheddingReason .GroomingScore .SheddingScore}}
+            <article class="detail-bloc">
+                <p class="surtitre">ENTRETIEN</p>
+                <h3>Prendre soin de lui</h3>
+
+                {{if .GroomingType}}
+                    <p><strong>Entretien du pelage :</strong> {{.GroomingType}}</p>
+                {{end}}
+
+                {{if .SheddingReason}}
+                    <p><strong>Perte de poils :</strong> {{.SheddingReason}}</p>
+                {{end}}
+
+                {{if gt .GroomingScore 0}}
+                    <p><strong>Score d'entretien :</strong> {{.GroomingScore}} / 5</p>
+                {{end}}
+
+                {{if gt .SheddingScore 0}}
+                    <p><strong>Score de perte de poils :</strong> {{.SheddingScore}} / 5</p>
+                {{end}}
+            </article>
+            {{end}}
+
+            {{if .History}}
+            <article class="detail-bloc">
+                <p class="surtitre">ORIGINES</p>
+                <h3>Son histoire</h3>
+                <p>{{.History}}</p>
+            </article>
+            {{end}}
+
+            {{if not (or .Description .History .PerfectFor .FamilyFriendly .GroomingType .ExerciseType .SheddingReason .GoodWithOtherDogsContext .BarkingCharacteristics)}}
+            <article class="detail-bloc detail-indisponible">
+                <h3>Informations complémentaires</h3>
+                <p>Les informations détaillées de cette race ne sont pas disponibles avec les données actuelles de l'API.</p>
+            </article>
+            {{end}}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+    </footer>
+
+</body>
+</html>

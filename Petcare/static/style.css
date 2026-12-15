@@ -1,81 +1,1292 @@
 
+/* ==============================
+   PETCARE - LUXURY PET CLUB
+   ============================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --vert: #142d24;
+    --vert-clair: #244b3b;
+    --vert-doux: #3d6652;
+    --or: #c6a66b;
+    --or-clair: #e2c995;
+    --creme: #f8f5ed;
+    --blanc: #fffefa;
+    --texte: #27342d;
+    --gris: #777d75;
+}
 
-    body {
+body {
     font-family: Arial, sans-serif;
-    background: #f7f5ef;
-    color: #333;
-
+    background: var(--creme);
+    color: var(--texte);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
+/* ==============================
+   HEADER
+   ============================== */
 
 header {
-    background: #789b83;
-    padding: 25px 8%;
+    background: var(--vert);
+    min-height: 100px;
+    padding: 22px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border-bottom: 2px solid var(--or);
 }
 
 header h1 {
-    color: white;
+    color: var(--or-clair);
+    font-family: Georgia, serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
 }
 
 nav a {
-    color: white;
+    color: var(--creme);
     text-decoration: none;
-    margin-left: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: color 0.2s;
 }
 
+nav a:hover {
+    color: var(--or-clair);
+}
+
+/* ==============================
+   CONTENU PRINCIPAL
+   ============================== */
+
 main {
-    padding: 70px 8%;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 65px 7%;
     text-align: center;
     flex: 1;
 }
 
 main h2 {
-    color: #52745c;
-    font-size: 36px;
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
     margin-bottom: 20px;
 }
 
 main p {
+    color: var(--gris);
+    line-height: 1.7;
     margin-bottom: 15px;
 }
+
+/* ==============================
+   CARTES DE L'ACCUEIL
+   ============================== */
 
 .cartes {
     display: flex;
     justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
     gap: 30px;
-    margin-top: 45px;
+    margin-top: 55px;
 }
 
 .carte {
-    background: white;
-    padding: 35px;
-    width: 280px;
-    border-radius: 15px;
+    background: var(--blanc);
+    padding: 38px 30px;
+    width: 300px;
+    border: 1px solid #e8dfce;
+    border-radius: 5px;
     text-decoration: none;
-    color: #333;
-    box-shadow: 0 4px 12px #00000012;
+    color: var(--texte);
+    box-shadow: 0 10px 30px #142d2410;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.carte:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 35px #142d2420;
 }
 
 .carte h3 {
-    color: #52745c;
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 25px;
     margin-bottom: 15px;
 }
 
+.carte p {
+    font-size: 14px;
+}
+
+/* ==============================
+   CATALOGUE
+   ============================== */
+
+.catalogue {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+    text-align: left;
+}
+
+.carte-chien {
+    background: var(--blanc);
+    padding: 13px;
+    border: 1px solid #e8dfce;
+    border-radius: 5px;
+    box-shadow: 0 5px 18px #142d240c;
+    transition: transform 0.25s, box-shadow 0.25s;
+    min-width: 0;
+}
+
+.carte-chien:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px #142d241a;
+}
+
+.carte-chien img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 3px;
+    margin-bottom: 13px;
+}
+
+.carte-chien h3 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.carte-chien p {
+    color: var(--gris);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 7px;
+}
+
+.carte-chien strong {
+    color: var(--vert);
+}
+
+/* ==============================
+   BARRE DE RECHERCHE
+   ============================== */
+
+.recherche-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 750px;
+    margin: 35px auto 40px;
+    padding: 9px;
+    background: var(--blanc);
+    border: 1px solid #dfd4bf;
+    border-radius: 4px;
+    box-shadow: 0 7px 22px #142d240c;
+}
+
+.recherche-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 18px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--texte);
+    font-size: 14px;
+}
+
+.recherche-form input::placeholder {
+    color: #99998f;
+}
+
+.recherche-form button {
+    padding: 15px 25px;
+    background: var(--vert);
+    color: var(--creme);
+    border: 1px solid var(--or);
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.recherche-form button:hover {
+    background: var(--vert-clair);
+}
+
+.recherche-form a {
+    padding: 10px;
+    color: var(--vert-doux);
+    text-decoration: none;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.recherche-form a:hover {
+    color: var(--or);
+}
+
+/* ==============================
+   FILTRES
+   Classes prêtes pour la future
+   barre de filtres du catalogue
+   ============================== */
+
+.filtres {
+    background: var(--blanc);
+    padding: 25px;
+    border: 1px solid #e8dfce;
+    border-radius: 5px;
+    text-align: left;
+    box-shadow: 0 5px 18px #142d240c;
+}
+
+.filtres h3 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.filtres label {
+    display: block;
+    color: var(--texte);
+    font-size: 13px;
+    margin: 12px 0;
+    cursor: pointer;
+}
+
+.filtres input[type="checkbox"] {
+    accent-color: var(--vert);
+    margin-right: 8px;
+}
+
+/* ==============================
+   BOUTONS
+   ============================== */
+
+button {
+    font-family: Arial, sans-serif;
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+
 footer {
-    background: #789b83;
-    color: white;
-    padding: 20px;
+    background: var(--vert);
+    color: var(--creme);
+    padding: 28px 8%;
     text-align: center;
+    border-top: 2px solid var(--or);
+}
+
+footer p {
+    color: var(--creme);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;
+        gap: 22px;
+        padding: 25px 5%;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    main {
+        padding: 45px 5%;
+    }
+
+    main h2 {
+        font-size: 32px;
+    }
+
+    .catalogue {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 26px;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .recherche-form {
+        flex-wrap: wrap;
+    }
+
+    .recherche-form input {
+        flex-basis: 100%;
+    }
+
+    .recherche-form button {
+        flex: 1;
+    }
+
+    .catalogue {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .carte-chien {
+        padding: 9px;
+    }
+
+    .carte-chien img {
+        height: 115px;
+    }
+
+    .carte-chien h3 {
+        font-size: 16px;
+    }
+}
+
+/* ==============================
+   PAGE D'ACCUEIL PETCARE
+   ============================== */
+
+.accueil {
+    max-width: 100%;
+    padding: 0;
+    text-align: left;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 490px;
+    background: var(--vert);
+    color: var(--creme);
+    padding: 75px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-contenu {
+    max-width: 620px;
+}
+
+.surtitre {
+    color: var(--or);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero h2 {
+    color: var(--creme);
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 5vw, 65px);
+    font-weight: normal;
+    line-height: 1.12;
+    margin-bottom: 25px;
+}
+
+.hero h2 span {
+    display: block;
+    color: var(--or-clair);
+    font-style: italic;
+}
+
+.hero-description {
+    color: #e0e5df;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 510px;
+    margin-bottom: 30px;
+}
+
+.hero-boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.bouton-principal,
+.bouton-secondaire {
+    display: inline-block;
+    padding: 16px 23px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.bouton-principal {
+    background: var(--or);
+    color: var(--vert);
+}
+
+.bouton-principal:hover {
+    background: var(--or-clair);
+}
+
+.bouton-secondaire {
+    border: 1px solid var(--or);
+    color: var(--creme);
+}
+
+.bouton-secondaire:hover {
+    background: var(--vert-clair);
+}
+
+/* DECORATION HERO */
+
+.hero-decoration {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.hero-cercle {
+    width: 280px;
+    height: 280px;
+    border: 1px solid var(--or);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff0b;
+}
+
+.hero-cercle span {
+    font-size: 85px;
+}
+
+.hero-decoration p {
+    color: var(--or-clair);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+/* PRESENTATION */
+
+.presentation {
+    padding: 80px 12%;
+    text-align: center;
+    background: var(--blanc);
+}
+
+.presentation h2,
+.univers h2,
+.engagements h2 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.presentation > p:last-child {
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.9;
+}
+
+/* UNIVERS */
+
+.univers {
+    padding: 80px 10%;
+}
+
+.univers-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.univers-entete h2 {
+    margin-bottom: 0;
+}
+
+.univers-entete > p {
+    max-width: 300px;
+    font-size: 13px;
+}
+
+.univers .cartes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 0;
+}
+
+.univers .carte {
+    width: auto;
+    min-height: 310px;
+    padding: 35px;
+    border-top: 3px solid var(--or);
+    border-radius: 4px;
+}
+
+.carte-icone {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.carte-categorie {
+    color: var(--or) !important;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.univers .carte h3 {
+    font-size: 27px;
+}
+
+.univers .carte > p:not(.carte-categorie) {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.carte-lien {
+    display: inline-block;
+    color: var(--vert);
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.univers .carte:hover .carte-lien {
+    color: #a17b3d;
+}
+
+/* ENGAGEMENTS */
+
+.engagements {
+    padding: 75px 10%;
+    background: #eee9dc;
+    text-align: center;
+}
+
+.engagements-cartes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 45px;
+}
+
+.engagements-cartes > div {
+    padding: 20px;
+}
+
+.engagements-cartes span {
+    color: var(--or);
+    font-size: 32px;
+}
+
+.engagements-cartes h3 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+.engagements-cartes p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE ACCUEIL */
+
+@media (max-width: 800px) {
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 65px 7%;
+    }
+
+    .hero-decoration {
+        align-self: center;
+    }
+
+    .univers-entete {
+        display: block;
+    }
+
+    .univers-entete > p {
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero h2 {
+        font-size: 42px;
+    }
+
+    .hero-cercle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .hero-cercle span {
+        font-size: 65px;
+    }
+
+    .univers .cartes,
+    .engagements-cartes {
+        grid-template-columns: 1fr;
+    }
+
+    .presentation h2,
+    .univers h2,
+    .engagements h2 {
+        font-size: 29px;
+    }
+}
+
+
+.hero {
+    min-height: 390px;
+    padding: 45px 10%;
+    gap: 35px;
+}
+
+.hero h2 {
+    font-size: 50px;
+    margin-bottom: 18px;
+}
+
+.hero-description {
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.hero-cercle {
+    width: 220px;
+    height: 220px;
+}
+
+.hero-cercle span {
+    font-size: 65px;
+}
+
+.presentation {
+    padding: 55px 12%;
+}
+
+.presentation h2,
+.univers h2,
+.engagements h2 {
+    font-size: 30px;
+}
+
+.univers {
+    padding: 55px 10%;
+}
+
+.univers .cartes {
+    gap: 20px;
+}
+
+.univers .carte {
+    min-height: 260px;
+    padding: 25px;
+}
+
+.univers .carte h3 {
+    font-size: 23px;
+}
+
+.engagements {
+    padding: 50px 10%;
+}
+
+.engagements-cartes {
+    margin-top: 25px;
+}
+
+/* ==============================
+   CATALOGUE CHIENS
+   ============================== */
+
+.page-catalogue {
+    padding: 55px 7%;
+    text-align: left;
+}
+
+.catalogue-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.catalogue-intro h2 {
+    font-size: 38px;
+}
+
+.catalogue-intro > p:last-child {
+    font-size: 14px;
+}
+
+/* RECHERCHE */
+
+.catalogue-form {
+    width: 100%;
+}
+
+.recherche-catalogue {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--blanc);
+    border: 1px solid #e8dfce;
+    padding: 10px;
+    max-width: 850px;
+    margin: 0 auto 35px;
+}
+
+.recherche-catalogue input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 13px;
+    font-size: 14px;
+    background: transparent;
+}
+
+.recherche-catalogue button,
+.bouton-filtres {
+    background: var(--vert);
+    color: var(--creme);
+    border: 1px solid var(--or);
+    padding: 13px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.recherche-catalogue a {
+    color: var(--vert);
+    text-decoration: none;
+    font-size: 12px;
+    padding: 8px;
+}
+
+/* ORGANISATION */
+
+.catalogue-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+/* FILTRES */
+
+.filtres {
+    position: sticky;
+    top: 20px;
+    background: var(--blanc);
+    padding: 23px;
+    border: 1px solid #e8dfce;
+}
+
+.filtres-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e8dfce;
+}
+
+.filtres-titre h3 {
+    font-family: Georgia, serif;
+    color: var(--vert);
+    font-size: 20px;
+}
+
+.filtres-titre span {
+    color: var(--or);
+}
+
+.filtre-groupe {
+    padding: 20px 0;
+    border-bottom: 1px solid #eee9df;
+}
+
+.filtre-groupe h4 {
+    color: var(--vert);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+}
+
+.filtres label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 12px 0;
+    color: var(--gris);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.filtres input[type="checkbox"] {
+    accent-color: var(--vert);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.bouton-filtres {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.effacer-filtres {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: var(--vert-doux);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* RESULTATS */
+
+.resultats-entete {
+    margin-bottom: 22px;
+}
+
+.resultats-entete h3 {
+    font-family: Georgia, serif;
+    color: var(--vert);
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.resultats-entete p {
+    font-size: 13px;
+}
+
+/* CARTES */
+
+.resultats-catalogue .catalogue {
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 18px;
+    margin-top: 0;
+}
+
+.resultats-catalogue .carte-chien {
+    padding: 10px;
+    overflow: hidden;
+}
+
+.resultats-catalogue .carte-chien img,
+.image-indisponible {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    margin-bottom: 12px;
+    border-radius: 3px;
+}
+
+.image-indisponible {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee9dc;
+    font-size: 40px;
+}
+
+.carte-chien-contenu {
+    padding: 3px 5px 8px;
+}
+
+.carte-chien .carte-categorie {
+    color: var(--or);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 7px;
+}
+
+.resultats-catalogue .carte-chien h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.resultats-catalogue .carte-chien p:not(.carte-categorie) {
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.aucun-resultat {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 55px 20px;
+    background: var(--blanc);
+    border: 1px solid #e8dfce;
+}
+
+.aucun-resultat span {
+    font-size: 35px;
+}
+
+.aucun-resultat h3 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    margin: 15px 0;
+}
+
+.aucun-resultat a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--vert);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .catalogue-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filtres {
+        position: static;
+    }
+
+    .filtre-groupe {
+        display: inline-block;
+        vertical-align: top;
+        width: 32%;
+    }
+}
+
+@media (max-width: 550px) {
+    .page-catalogue {
+        padding: 35px 5%;
+    }
+
+    .recherche-catalogue {
+        flex-wrap: wrap;
+    }
+
+    .recherche-catalogue input {
+        flex-basis: 100%;
+    }
+
+    .recherche-catalogue button {
+        flex: 1;
+    }
+
+    .filtre-groupe {
+        width: 100%;
+    }
+
+    .resultats-catalogue .catalogue {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .resultats-catalogue .carte-chien img,
+    .image-indisponible {
+        height: 105px;
+    }
+}
+
+.pagination {
+    margin-top: 35px;
+    padding: 22px;
+    background: var(--blanc);
+    border: 1px solid #e8dfce;
+    text-align: center;
+}
+
+.pagination > p {
+    color: var(--vert);
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.form-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.form-pagination label {
+    font-size: 13px;
+    color: var(--texte);
+}
+
+.form-pagination select {
+    padding: 9px 12px;
+    border: 1px solid var(--or);
+    background: var(--creme);
+    color: var(--vert);
+}
+
+.form-pagination button {
+    padding: 9px 16px;
+    background: var(--vert);
+    color: var(--creme);
+    border: 1px solid var(--or);
+    cursor: pointer;
+}
+
+.pagination-liens {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pagination-liens a {
+    display: inline-block;
+    min-width: 35px;
+    padding: 9px 12px;
+    color: var(--vert);
+    text-decoration: none;
+    border: 1px solid var(--or);
+    background: var(--creme);
+    font-size: 13px;
+}
+
+.pagination-liens a.actif {
+    background: var(--vert);
+    color: var(--creme);
+}
+
+.pagination-liens a:hover {
+    background: var(--or-clair);
+}
+
+@media (max-width: 550px) {
+    .form-pagination {
+        flex-wrap: wrap;
+    }
+}
+
+.lien-carte-chien {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.lien-carte-chien:hover .carte-chien {
+    transform: translateY(-5px);
+    border-color: var(--or);
+    transition: 0.2s ease;
+}
+
+.lien-carte-chien .carte-chien {
+    height: 100%;
+}
+
+/* ==============================
+   FICHE DETAILLEE DU CHIEN
+   ============================== */
+
+.detail-chien {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 45px 35px 70px;
+    text-align: left;
+}
+
+.retour-catalogue {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: var(--vert);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.retour-catalogue:hover {
+    color: var(--or);
+}
+
+.detail-contenu {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 45px;
+    align-items: center;
+    padding: 35px;
+    background: var(--blanc);
+    border: 1px solid #e8dfce;
+    box-shadow: 0 15px 40px #142d2410;
+}
+
+.detail-image {
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    background: #eee9dc;
+}
+
+.detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-image .image-indisponible {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background: #eee9dc;
+    font-size: 80px;
+}
+
+.detail-informations {
+    padding: 15px 5px;
+}
+
+.detail-informations .surtitre {
+    color: var(--or);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.detail-informations h2 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 43px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.detail-description {
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.detail-caracteristiques {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.detail-caracteristiques div {
+    padding: 17px;
+    background: var(--creme);
+    border-left: 3px solid var(--or);
+}
+
+.detail-caracteristiques span {
+    display: block;
+    color: var(--gris);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.detail-caracteristiques strong {
+    display: block;
+    color: var(--vert);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* RESPONSIVE FICHE CHIEN */
+
+@media (max-width: 850px) {
+    .detail-contenu {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 25px;
+    }
+
+    .detail-image {
+        height: 350px;
+    }
+
+    .detail-informations h2 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 550px) {
+    .detail-chien {
+        padding: 30px 15px 45px;
+    }
+
+    .detail-contenu {
+        padding: 15px;
+    }
+
+    .detail-image {
+        height: 250px;
+    }
+
+    .detail-informations h2 {
+        font-size: 30px;
+    }
+
+    .detail-caracteristiques {
+        grid-template-columns: 1fr;
+    }
 }

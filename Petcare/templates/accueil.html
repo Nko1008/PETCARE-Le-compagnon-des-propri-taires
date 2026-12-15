@@ -4,13 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PETCARE - Accueil</title>
+    <title>PETCARE - Bienvenue</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
     <header>
-        <h1>PETCARE 🐾</h1>
+        <h1>PETCARE <span>🐾</span></h1>
+
         <nav>
             <a href="/">Accueil</a>
             <a href="/chiens">Chiens</a>
@@ -18,26 +19,122 @@
         </nav>
     </header>
 
-    <main>
-        <h2>Bienvenue sur PETCARE</h2>
-        <p>Votre compagnon pour prendre soin de vos animaux.</p>
-        <p>Découvrez les races de chiens et de chats et apprenez à mieux connaître leurs besoins.</p>
+    <main class="accueil">
 
-        <div class="cartes">
-            <a href="/chiens" class="carte">
-                <h3>Découvrir les chiens</h3>
-                <p>Explorez les différentes races de chiens.</p>
-            </a>
+        <section class="hero">
+            <div class="hero-contenu">
+                <p class="surtitre">L'UNIVERS DE NOS COMPAGNONS</p>
 
-            <a href="/chats" class="carte">
-                <h3>Découvrir les chats</h3>
-                <p>Découvrez les races et leurs caractéristiques.</p>
-            </a>
-        </div>
+                <h2>
+                    Parce qu'ils méritent
+                    <span>le meilleur.</span>
+                </h2>
+
+                <p class="hero-description">
+                    Découvrez les races de chiens et de chats,
+                    leurs personnalités et leurs caractéristiques.
+                    Trouvez le compagnon qui correspond à votre mode de vie.
+                </p>
+
+                <div class="hero-boutons">
+                    <a href="/chiens" class="bouton-principal">
+                        Explorer les chiens
+                    </a>
+
+                    <a href="/chats" class="bouton-secondaire">
+                        Explorer les chats
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-cercle">
+                    <span>🐕</span>
+                    <span>🐈</span>
+                </div>
+                <p>UNE PASSION, MILLE COMPAGNONS</p>
+            </div>
+        </section>
+
+        <section class="presentation">
+            <p class="surtitre">BIENVENUE CHEZ PETCARE</p>
+
+            <h2>Tout commence par une rencontre.</h2>
+
+            <p>
+                Chaque animal possède son caractère, ses besoins et sa
+                personnalité. PETCARE vous accompagne pour mieux les
+                comprendre et découvrir leurs particularités.
+            </p>
+        </section>
+
+        <section class="univers">
+            <div class="univers-entete">
+                <div>
+                    <p class="surtitre">NOS UNIVERS</p>
+                    <h2>Découvrez nos compagnons</h2>
+                </div>
+
+                <p>
+                    Deux univers à explorer, des dizaines de races
+                    à découvrir.
+                </p>
+            </div>
+
+            <div class="cartes">
+                <a href="/chiens" class="carte carte-chien-accueil">
+                    <div class="carte-icone">🐕</div>
+                    <p class="carte-categorie">FIDÈLES COMPAGNONS</p>
+                    <h3>L'univers des chiens</h3>
+                    <p>
+                        Explorez les races, leurs tempéraments,
+                        leurs origines et leurs caractéristiques.
+                    </p>
+                    <span class="carte-lien">Découvrir les chiens →</span>
+                </a>
+
+                <a href="/chats" class="carte carte-chat-accueil">
+                    <div class="carte-icone">🐈</div>
+                    <p class="carte-categorie">ÉLÉGANCE ET INDÉPENDANCE</p>
+                    <h3>L'univers des chats</h3>
+                    <p>
+                        Découvrez les différentes races et apprenez
+                        à mieux connaître leur personnalité.
+                    </p>
+                    <span class="carte-lien">Découvrir les chats →</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="engagements">
+            <p class="surtitre">NOTRE ENGAGEMENT</p>
+            <h2>Mieux connaître pour mieux accompagner.</h2>
+
+            <div class="engagements-cartes">
+                <div>
+                    <span>✦</span>
+                    <h3>Découvrir</h3>
+                    <p>Explorez de nombreuses races et leurs particularités.</p>
+                </div>
+
+                <div>
+                    <span>✧</span>
+                    <h3>Comprendre</h3>
+                    <p>Apprenez à connaître les besoins de chaque animal.</p>
+                </div>
+
+                <div>
+                    <span>♡</span>
+                    <h3>Accompagner</h3>
+                    <p>Informez-vous pour mieux vivre avec votre compagnon.</p>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer>
-        <p>© 2026 PETCARE - Tous droits réservés</p>
+        <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
     </footer>
 
 </body>
