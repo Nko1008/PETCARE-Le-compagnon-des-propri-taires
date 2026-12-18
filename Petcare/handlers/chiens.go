@@ -121,6 +121,8 @@ func Chiens(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	favoris := LireFavoris(r)
+
 	recherche := strings.TrimSpace(r.URL.Query().Get("recherche"))
 	rechercheMinuscule := strings.ToLower(recherche)
 
@@ -199,10 +201,13 @@ func Chiens(w http.ResponseWriter, r *http.Request) {
 
 	tmpl, err := template.New("chiens.html").Funcs(template.FuncMap{
 		"contient": estSelectionne,
+		"estFavori": func(id string) bool {
+			return EstFavori(favoris, "chien", id)
+		},
 	}).ParseFiles("templates/chiens.html")
 
 	if err != nil {
-		http.Error(w, "Erreur lors du chargement de la page.", http.StatusInternalServerError)
+		http.Error(w, "Erreur lors du chargement de la page : "+err.Error(), http.StatusInternalServerError)
 		return
 	}
 
@@ -240,9 +245,14 @@ func Chiens(w http.ResponseWriter, r *http.Request) {
 		donnees.SuivantURL = lienPage(r, page+1)
 	}
 
-	err = tmpl.Execute(w, donnees)
+	var contenu strings.Builder
+
+	err = tmpl.Execute(&contenu, donnees)
 
 	if err != nil {
-		http.Error(w, "Erreur lors de l'affichage des chiens.", http.StatusInternalServerError)
+		http.Error(w, "Erreur template : "+err.Error(), http.StatusInternalServerError)
+		return
 	}
+
+	w.Write([]byte(contenu.String()))
 }

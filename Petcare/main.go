@@ -10,9 +10,14 @@ import (
 )
 
 func accueil(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		http.NotFound(w, r)
+		return
+	}
+
 	tmpl, err := template.ParseFiles("templates/accueil.html")
 	if err != nil {
-		http.Error(w, "Erreur lors du chargement de la page", http.StatusInternalServerError)
+		http.Error(w, "Erreur lors du chargement de la page : "+err.Error(), http.StatusInternalServerError)
 		return
 	}
 
@@ -21,8 +26,12 @@ func accueil(w http.ResponseWriter, r *http.Request) {
 
 func main() {
 	http.HandleFunc("/", accueil)
+	http.HandleFunc("/chats", handlers.Chats)
 	http.HandleFunc("/chiens", handlers.Chiens)
 	http.HandleFunc("/chien", handlers.DetailChien)
+	http.HandleFunc("/chat", handlers.DetailChat)
+	http.HandleFunc("/favori", handlers.GererFavori)
+	http.HandleFunc("/favoris", handlers.FavorisPage)
 
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 

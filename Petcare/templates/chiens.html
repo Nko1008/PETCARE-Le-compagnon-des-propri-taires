@@ -15,6 +15,7 @@
             <a href="/">Accueil</a>
             <a href="/chiens">Chiens</a>
             <a href="/chats">Chats</a>
+            <a href="/favoris">Mes favoris ♥</a>
         </nav>
     </header>
 
@@ -148,6 +149,8 @@
 
                 </aside>
 
+                </form>
+
                 <section class="resultats-catalogue">
 
                     <div class="resultats-entete">
@@ -156,11 +159,27 @@
                     </div>
 
                     <div class="catalogue">
+
                         {{range .Chiens}}
 
-                        <a href="/chien?id={{.ID}}" class="lien-carte-chien">
+                        <article class="carte-chien">
 
-                            <article class="carte-chien">
+                            <form action="/favori" method="POST" class="form-favori">
+                                <input type="hidden" name="type" value="chien">
+                                <input type="hidden" name="id" value="{{.ID}}">
+                                <input type="hidden" name="retour" value="/chiens">
+
+                                <button
+                                    type="submit"
+                                    class="bouton-favori"
+                                    aria-label="Ajouter ou retirer des favoris"
+                                    title="Ajouter ou retirer des favoris"
+                                >
+                                    {{if estFavori .ID}}♥{{else}}♡{{end}}
+                                </button>
+                            </form>
+
+                            <a href="/chien?id={{.ID}}" class="lien-carte-chien">
 
                                 {{if .Image.URL}}
                                     <img src="{{.Image.URL}}" alt="{{.Name}}">
@@ -194,9 +213,9 @@
                                     </p>
                                 </div>
 
-                            </article>
+                            </a>
 
-                        </a>
+                        </article>
 
                         {{else}}
 
@@ -208,6 +227,7 @@
                         </div>
 
                         {{end}}
+
                     </div>
 
                     <div class="pagination">
@@ -265,8 +285,6 @@
                 </section>
 
             </div>
-
-        </form>
 
     </main>
 

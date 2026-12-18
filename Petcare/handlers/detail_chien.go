@@ -5,10 +5,12 @@ import (
 	"html/template"
 	"net/http"
 
+	"petcare/models"
 	"petcare/services"
 )
 
 func DetailChien(w http.ResponseWriter, r *http.Request) {
+
 	id := r.URL.Query().Get("id")
 
 	if id == "" {
@@ -17,16 +19,17 @@ func DetailChien(w http.ResponseWriter, r *http.Request) {
 	}
 
 	chiens, err := services.RecupererChiens()
+
 	if err != nil {
 		http.Error(w, "Impossible de récupérer les chiens.", http.StatusInternalServerError)
 		return
 	}
 
-	var chienTrouve interface{}
+	var chienTrouve *models.Animal
 
-	for _, chien := range chiens {
-		if chien.ID == id {
-			chienTrouve = chien
+	for i := range chiens {
+		if chiens[i].ID == id {
+			chienTrouve = &chiens[i]
 			break
 		}
 	}
@@ -36,13 +39,21 @@ func DetailChien(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	details, err := services.RecupererDetailsRace(chienTrouve.Name)
+
+	if err == nil {
+		chienTrouve.Informations = details
+	}
+
 	tmpl, err := template.ParseFiles("templates/detail.html")
+
 	if err != nil {
 		http.Error(w, "Erreur lors du chargement de la page.", http.StatusInternalServerError)
 		return
 	}
 
 	err = tmpl.Execute(w, chienTrouve)
+
 	if err != nil {
 		http.Error(w, "Erreur lors de l'affichage de la page.", http.StatusInternalServerError)
 	}

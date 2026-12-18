@@ -9,168 +9,436 @@
 </head>
 <body>
 
-    <header>
-        <h1>PETCARE 🐾</h1>
-        <nav>
-            <a href="/">Accueil</a>
-            <a href="/chiens">Chiens</a>
-            <a href="/chats">Chats</a>
-        </nav>
-    </header>
+<header>
+    <h1>PETCARE</h1>
+    <nav>
+        <a href="/">Accueil</a>
+        <a href="/chiens">Chiens</a>
+        <a href="/chats">Chats</a>
+    </nav>
+</header>
 
-    <main class="detail-chien">
+<main class="detail-chien detail-editorial">
 
-        <a href="/chiens" class="retour-catalogue">← Retour au catalogue</a>
+    <a href="/chiens" class="retour-catalogue">← Retour au catalogue</a>
 
-        <section class="detail-contenu">
+    <section class="detail-contenu">
 
-            <div class="detail-image">
-                {{if .Image.URL}}
-                    <img src="{{.Image.URL}}" alt="{{.Name}}">
-                {{else}}
-                    <div class="image-indisponible">🐕</div>
-                {{end}}
-            </div>
+        <div class="detail-image">
+            {{if .Image.URL}}
+                <img src="{{.Image.URL}}" alt="{{.Name}}">
+            {{else}}
+                <div class="image-indisponible">Image indisponible</div>
+            {{end}}
+        </div>
 
-            <div class="detail-informations">
-                <p class="surtitre">DÉCOUVRIR LA RACE</p>
-                <h2>{{.Name}}</h2>
+        <div class="detail-informations">
+            <p class="surtitre">GUIDE DES RACES · PORTRAIT</p>
+            <h2>{{.Name}}</h2>
 
-                {{if .Description}}
-                    <p class="detail-description">{{.Description}}</p>
+            {{if .Informations}}
+                {{if .Informations.Description}}
+                    <p class="detail-description">{{.Informations.Description}}</p>
                 {{else if .Temperament}}
                     <p class="detail-description">{{.Temperament}}</p>
-                {{else}}
-                    <p class="detail-description">Les informations de présentation ne sont pas disponibles.</p>
                 {{end}}
+            {{else if .Temperament}}
+                <p class="detail-description">{{.Temperament}}</p>
+            {{else}}
+                <p class="detail-description">Présentation non disponible.</p>
+            {{end}}
 
-                <div class="detail-caracteristiques">
+            <div class="detail-caracteristiques">
+                {{if .Origin}}
+                <div>
+                    <span>Origine</span>
+                    <strong>{{.Origin}}</strong>
+                </div>
+                {{else if .Informations}}
+                    {{if .Informations.Origin.Country}}
                     <div>
                         <span>Origine</span>
-                        <strong>{{if .Origin}}{{.Origin}}{{else}}Non renseignée{{end}}</strong>
+                        <strong>{{.Informations.Origin.Country}}</strong>
                     </div>
-                    <div>
-                        <span>Groupe</span>
-                        <strong>{{if .BreedGroup}}{{.BreedGroup}}{{else}}Non renseigné{{end}}</strong>
-                    </div>
-                    <div>
-                        <span>Poids</span>
-                        <strong>{{if .Weight.Metric}}{{.Weight.Metric}} kg{{else}}Non renseigné{{end}}</strong>
-                    </div>
-                    <div>
-                        <span>Taille</span>
-                        <strong>{{if .Height.Metric}}{{.Height.Metric}} cm{{else}}Non renseignée{{end}}</strong>
-                    </div>
+                    {{end}}
+                {{end}}
+
+                {{if .Informations}}
+                    {{if .Informations.Life.Max}}
                     <div>
                         <span>Espérance de vie</span>
-                        <strong>{{if .LifeSpan}}{{.LifeSpan}}{{else}}Non renseignée{{end}}</strong>
+                        <strong>{{.Informations.Life.Min}} à {{.Informations.Life.Max}} ans</strong>
                     </div>
+                    {{else if .LifeSpan}}
                     <div>
-                        <span>Rôle d'origine</span>
-                        <strong>{{if .BredFor}}{{.BredFor}}{{else}}Non renseigné{{end}}</strong>
+                        <span>Espérance de vie</span>
+                        <strong>{{.LifeSpan}}</strong>
                     </div>
+                    {{end}}
+                {{else if .LifeSpan}}
+                <div>
+                    <span>Espérance de vie</span>
+                    <strong>{{.LifeSpan}}</strong>
+                </div>
+                {{end}}
+
+                {{if .BreedGroup}}
+                <div>
+                    <span>Groupe</span>
+                    <strong>{{.BreedGroup}}</strong>
+                </div>
+                {{end}}
+
+                {{if .BredFor}}
+                <div>
+                    <span>Utilisation d'origine</span>
+                    <strong>{{.BredFor}}</strong>
+                </div>
+                {{end}}
+            </div>
+        </div>
+
+    </section>
+
+    {{if .Informations}}
+
+    <section class="detail-editorial-content">
+
+        <div class="detail-editorial-heading">
+            <p class="surtitre">FICHE DESCRIPTIVE</p>
+            <h2>À propos de cette race</h2>
+            <p>Découvrez ses caractéristiques, son comportement et ses besoins.</p>
+        </div>
+
+        <section class="editorial-section">
+            <div class="editorial-section-heading">
+                <span>01</span>
+                <div>
+                    <p class="surtitre">MORPHOLOGIE</p>
+                    <h3>Poids et taille</h3>
                 </div>
             </div>
 
+            <div class="editorial-data-grid">
+                {{if .Informations.MaleWeight.Max}}
+                <div class="editorial-data">
+                    <span>Poids mâle</span>
+                    <strong>{{.Informations.MaleWeight.Min}} – {{.Informations.MaleWeight.Max}} kg</strong>
+                </div>
+                {{end}}
+
+                {{if .Informations.FemaleWeight.Max}}
+                <div class="editorial-data">
+                    <span>Poids femelle</span>
+                    <strong>{{.Informations.FemaleWeight.Min}} – {{.Informations.FemaleWeight.Max}} kg</strong>
+                </div>
+                {{end}}
+
+                {{if .Informations.MaleHeight.Max}}
+                <div class="editorial-data">
+                    <span>Taille mâle</span>
+                    <strong>{{.Informations.MaleHeight.Min}} – {{.Informations.MaleHeight.Max}} cm</strong>
+                </div>
+                {{end}}
+
+                {{if .Informations.FemaleHeight.Max}}
+                <div class="editorial-data">
+                    <span>Taille femelle</span>
+                    <strong>{{.Informations.FemaleHeight.Min}} – {{.Informations.FemaleHeight.Max}} cm</strong>
+                </div>
+                {{end}}
+            </div>
         </section>
 
-        <section class="detail-sections">
+        <section class="editorial-section">
+            <div class="editorial-section-heading">
+                <span>02</span>
+                <div>
+                    <p class="surtitre">APPARENCE</p>
+                    <h3>Son pelage</h3>
+                </div>
+            </div>
 
-            {{if .Temperament}}
-            <article class="detail-bloc">
-                <p class="surtitre">PERSONNALITÉ</p>
-                <h3>Son caractère</h3>
-                <p>{{.Temperament}}</p>
-            </article>
+            <div class="editorial-data-grid">
+                {{if .Informations.Coat.Type}}
+                <div class="editorial-data">
+                    <span>Type de pelage</span>
+                    <strong>{{.Informations.Coat.Type}}</strong>
+                </div>
+                {{end}}
+
+                {{if .Informations.Coat.Length}}
+                <div class="editorial-data">
+                    <span>Longueur</span>
+                    <strong>{{.Informations.Coat.Length}}</strong>
+                </div>
+                {{end}}
+
+                <div class="editorial-data">
+                    <span>Hypoallergénique</span>
+                    <strong>{{if .Informations.Hypoallergenic}}Oui{{else}}Non{{end}}</strong>
+                </div>
+            </div>
+
+            {{if .Informations.Coat.Colors}}
+            <div class="editorial-subsection">
+                <h4>Couleurs possibles</h4>
+                <div class="editorial-tags">
+                    {{range .Informations.Coat.Colors}}
+                        <span>{{.}}</span>
+                    {{end}}
+                </div>
+            </div>
             {{end}}
-
-            {{if or .FamilyFriendly .GoodWithOtherDogsContext .BarkingCharacteristics}}
-            <article class="detail-bloc">
-                <p class="surtitre">COMPORTEMENT</p>
-                <h3>La vie au quotidien</h3>
-
-                {{if .FamilyFriendly}}
-                    <p><strong>Vie en famille :</strong> {{.FamilyFriendly}}</p>
-                {{end}}
-
-                {{if .GoodWithOtherDogsContext}}
-                    <p><strong>Relation avec les autres chiens :</strong> {{.GoodWithOtherDogsContext}}</p>
-                {{end}}
-
-                {{if .BarkingCharacteristics}}
-                    <p><strong>Aboiements :</strong> {{.BarkingCharacteristics}}</p>
-                {{end}}
-            </article>
-            {{end}}
-
-            {{if or .PerfectFor .DailyExerciseTimeMinutes .ExerciseType .EnergyLevel}}
-            <article class="detail-bloc">
-                <p class="surtitre">MODE DE VIE</p>
-                <h3>Ses besoins</h3>
-
-                {{if .PerfectFor}}
-                    <p><strong>Environnement adapté :</strong> {{.PerfectFor}}</p>
-                {{end}}
-
-                {{if .DailyExerciseTimeMinutes}}
-                    <p><strong>Activité physique quotidienne :</strong> {{.DailyExerciseTimeMinutes}} minutes</p>
-                {{end}}
-
-                {{if .ExerciseType}}
-                    <p><strong>Activités recommandées :</strong> {{.ExerciseType}}</p>
-                {{end}}
-
-                {{if gt .EnergyLevel 0}}
-                    <p><strong>Niveau d'énergie :</strong> {{.EnergyLevel}} / 5</p>
-                {{end}}
-            </article>
-            {{end}}
-
-            {{if or .GroomingType .SheddingReason .GroomingScore .SheddingScore}}
-            <article class="detail-bloc">
-                <p class="surtitre">ENTRETIEN</p>
-                <h3>Prendre soin de lui</h3>
-
-                {{if .GroomingType}}
-                    <p><strong>Entretien du pelage :</strong> {{.GroomingType}}</p>
-                {{end}}
-
-                {{if .SheddingReason}}
-                    <p><strong>Perte de poils :</strong> {{.SheddingReason}}</p>
-                {{end}}
-
-                {{if gt .GroomingScore 0}}
-                    <p><strong>Score d'entretien :</strong> {{.GroomingScore}} / 5</p>
-                {{end}}
-
-                {{if gt .SheddingScore 0}}
-                    <p><strong>Score de perte de poils :</strong> {{.SheddingScore}} / 5</p>
-                {{end}}
-            </article>
-            {{end}}
-
-            {{if .History}}
-            <article class="detail-bloc">
-                <p class="surtitre">ORIGINES</p>
-                <h3>Son histoire</h3>
-                <p>{{.History}}</p>
-            </article>
-            {{end}}
-
-            {{if not (or .Description .History .PerfectFor .FamilyFriendly .GroomingType .ExerciseType .SheddingReason .GoodWithOtherDogsContext .BarkingCharacteristics)}}
-            <article class="detail-bloc detail-indisponible">
-                <h3>Informations complémentaires</h3>
-                <p>Les informations détaillées de cette race ne sont pas disponibles avec les données actuelles de l'API.</p>
-            </article>
-            {{end}}
-
         </section>
 
-    </main>
+        <section class="editorial-section">
+            <div class="editorial-section-heading">
+                <span>03</span>
+                <div>
+                    <p class="surtitre">PERSONNALITÉ</p>
+                    <h3>Son tempérament</h3>
+                </div>
+            </div>
 
-    <footer>
-        <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
-    </footer>
+            {{if .Informations.Traits.Temperament}}
+            <div class="editorial-subsection">
+                <h4>Traits de caractère</h4>
+                <div class="editorial-tags">
+                    {{range .Informations.Traits.Temperament}}
+                        <span>{{.}}</span>
+                    {{end}}
+                </div>
+            </div>
+            {{end}}
+
+            <div class="editorial-ratings">
+                {{if gt .Informations.Traits.Energy 0}}
+                <div class="editorial-rating">
+                    <span>Énergie</span>
+                    <div class="editorial-rating-value">
+                        <meter min="0" max="5" value="{{.Informations.Traits.Energy}}"></meter>
+                        <strong>{{.Informations.Traits.Energy}}/5</strong>
+                    </div>
+                </div>
+                {{end}}
+
+                {{if gt .Informations.Traits.Trainability 0}}
+                <div class="editorial-rating">
+                    <span>Facilité d'éducation</span>
+                    <div class="editorial-rating-value">
+                        <meter min="0" max="5" value="{{.Informations.Traits.Trainability}}"></meter>
+                        <strong>{{.Informations.Traits.Trainability}}/5</strong>
+                    </div>
+                </div>
+                {{end}}
+
+                {{if gt .Informations.Traits.Barking 0}}
+                <div class="editorial-rating">
+                    <span>Aboiements</span>
+                    <div class="editorial-rating-value">
+                        <meter min="0" max="5" value="{{.Informations.Traits.Barking}}"></meter>
+                        <strong>{{.Informations.Traits.Barking}}/5</strong>
+                    </div>
+                </div>
+                {{end}}
+
+                {{if gt .Informations.Traits.Shedding 0}}
+                <div class="editorial-rating">
+                    <span>Perte de poils</span>
+                    <div class="editorial-rating-value">
+                        <meter min="0" max="5" value="{{.Informations.Traits.Shedding}}"></meter>
+                        <strong>{{.Informations.Traits.Shedding}}/5</strong>
+                    </div>
+                </div>
+                {{end}}
+
+                {{if gt .Informations.Traits.Grooming 0}}
+                <div class="editorial-rating">
+                    <span>Entretien</span>
+                    <div class="editorial-rating-value">
+                        <meter min="0" max="5" value="{{.Informations.Traits.Grooming}}"></meter>
+                        <strong>{{.Informations.Traits.Grooming}}/5</strong>
+                    </div>
+                </div>
+                {{end}}
+
+                {{if gt .Informations.Traits.Drooling 0}}
+                <div class="editorial-rating">
+                    <span>Bave</span>
+                    <div class="editorial-rating-value">
+                        <meter min="0" max="5" value="{{.Informations.Traits.Drooling}}"></meter>
+                        <strong>{{.Informations.Traits.Drooling}}/5</strong>
+                    </div>
+                </div>
+                {{end}}
+            </div>
+        </section>
+
+        <section class="editorial-section">
+            <div class="editorial-section-heading">
+                <span>04</span>
+                <div>
+                    <p class="surtitre">COMPATIBILITÉ</p>
+                    <h3>Son environnement</h3>
+                </div>
+            </div>
+
+            <div class="editorial-ratings">
+                {{if gt .Informations.Traits.GoodWithChildren 0}}
+                <div class="editorial-rating">
+                    <span>Avec les enfants</span>
+                    <div class="editorial-rating-value">
+                        <meter min="0" max="5" value="{{.Informations.Traits.GoodWithChildren}}"></meter>
+                        <strong>{{.Informations.Traits.GoodWithChildren}}/5</strong>
+                    </div>
+                </div>
+                {{end}}
+
+                {{if gt .Informations.Traits.GoodWithDogs 0}}
+                <div class="editorial-rating">
+                    <span>Avec les autres chiens</span>
+                    <div class="editorial-rating-value">
+                        <meter min="0" max="5" value="{{.Informations.Traits.GoodWithDogs}}"></meter>
+                        <strong>{{.Informations.Traits.GoodWithDogs}}/5</strong>
+                    </div>
+                </div>
+                {{end}}
+
+                {{if gt .Informations.Traits.GoodWithStrangers 0}}
+                <div class="editorial-rating">
+                    <span>Avec les inconnus</span>
+                    <div class="editorial-rating-value">
+                        <meter min="0" max="5" value="{{.Informations.Traits.GoodWithStrangers}}"></meter>
+                        <strong>{{.Informations.Traits.GoodWithStrangers}}/5</strong>
+                    </div>
+                </div>
+                {{end}}
+
+                {{if gt .Informations.Traits.ApartmentFriendly 0}}
+                <div class="editorial-rating">
+                    <span>Vie en appartement</span>
+                    <div class="editorial-rating-value">
+                        <meter min="0" max="5" value="{{.Informations.Traits.ApartmentFriendly}}"></meter>
+                        <strong>{{.Informations.Traits.ApartmentFriendly}}/5</strong>
+                    </div>
+                </div>
+                {{end}}
+            </div>
+        </section>
+
+        <section class="editorial-section">
+            <div class="editorial-section-heading">
+                <span>05</span>
+                <div>
+                    <p class="surtitre">ACTIVITÉ</p>
+                    <h3>Ses besoins quotidiens</h3>
+                </div>
+            </div>
+
+            {{if .Informations.Traits.ExerciseMinutes}}
+            <div class="editorial-exercise">
+                <strong>{{.Informations.Traits.ExerciseMinutes}}</strong>
+                <div>
+                    <span>MINUTES PAR JOUR</span>
+                    <p>Durée d'exercice recommandée</p>
+                </div>
+            </div>
+            {{end}}
+        </section>
+
+        <section class="editorial-section">
+            <div class="editorial-section-heading">
+                <span>06</span>
+                <div>
+                    <p class="surtitre">HISTOIRE ET ORIGINES</p>
+                    <h3>D'où vient cette race ?</h3>
+                </div>
+            </div>
+
+            <div class="editorial-data-grid">
+                {{if .Informations.Origin.Country}}
+                <div class="editorial-data">
+                    <span>Pays</span>
+                    <strong>{{.Informations.Origin.Country}}</strong>
+                </div>
+                {{end}}
+
+                {{if .Informations.Origin.Region}}
+                <div class="editorial-data">
+                    <span>Région</span>
+                    <strong>{{.Informations.Origin.Region}}</strong>
+                </div>
+                {{end}}
+
+                {{if .Informations.Origin.Era}}
+                <div class="editorial-data">
+                    <span>Époque</span>
+                    <strong>{{.Informations.Origin.Era}}</strong>
+                </div>
+                {{end}}
+            </div>
+
+            {{if .Informations.OtherNames}}
+            <div class="editorial-subsection">
+                <h4>Autres noms</h4>
+                <div class="editorial-tags">
+                    {{range .Informations.OtherNames}}
+                        <span>{{.}}</span>
+                    {{end}}
+                </div>
+            </div>
+            {{end}}
+
+            {{if .Informations.RecognizedBy}}
+            <div class="editorial-subsection">
+                <h4>Organismes de reconnaissance</h4>
+                <div class="editorial-tags">
+                    {{range .Informations.RecognizedBy}}
+                        <span>{{.}}</span>
+                    {{end}}
+                </div>
+            </div>
+            {{end}}
+        </section>
+
+        {{if .Informations.Sources}}
+        <section class="editorial-section editorial-sources">
+            <div class="editorial-section-heading">
+                <span>07</span>
+                <div>
+                    <p class="surtitre">DOCUMENTATION</p>
+                    <h3>Sources et références</h3>
+                </div>
+            </div>
+
+            <div class="editorial-source-list">
+                {{range .Informations.Sources}}
+                <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">
+                    <span>{{.Title}}</span>
+                    <span class="editorial-source-arrow">↗</span>
+                </a>
+                {{end}}
+            </div>
+        </section>
+        {{end}}
+
+    </section>
+
+    {{else}}
+
+    <section class="detail-bloc detail-indisponible">
+        <h3>Informations complémentaires indisponibles</h3>
+        <p>La deuxième API n'a pas trouvé cette race. Les informations de base restent accessibles ci-dessus.</p>
+    </section>
+
+    {{end}}
+
+</main>
+
+<footer>
+    <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+</footer>
 
 </body>
 </html>

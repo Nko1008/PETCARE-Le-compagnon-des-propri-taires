@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes favoris - PETCARE</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>PETCARE 🐾</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/chiens">Chiens</a>
+            <a href="/chats">Chats</a>
+            <a href="/favoris">Mes favoris ♥</a>
+        </nav>
+    </header>
+
+    <main class="page-catalogue">
+
+        <section class="catalogue-intro">
+            <p class="surtitre">VOTRE SÉLECTION PERSONNELLE</p>
+            <h2>Mes favoris ♥</h2>
+            <p>Retrouvez ici toutes les races de chiens et de chats que vous avez sélectionnées.</p>
+        </section>
+
+        <section class="resultats-catalogue">
+
+            <div class="resultats-entete">
+                <h3>Vos compagnons préférés</h3>
+                <p>{{.Total}} race(s) enregistrée(s)</p>
+            </div>
+
+            <div class="catalogue">
+
+                {{range .Animaux}}
+
+                <article class="carte-chien">
+
+                    <form action="/favori" method="POST" class="form-favori">
+                        <input type="hidden" name="type" value="{{.Type}}">
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <input type="hidden" name="retour" value="/favoris">
+
+                        <button
+                            type="submit"
+                            class="bouton-favori"
+                            aria-label="Retirer des favoris"
+                            title="Retirer des favoris"
+                        >♥</button>
+                    </form>
+
+                    <a href="{{.DetailURL}}" class="lien-carte-chien">
+
+                        {{if .ImageURL}}
+                            <img src="{{.ImageURL}}" alt="{{.Name}}">
+                        {{else}}
+                            <div class="image-indisponible">
+                                {{if eq .Type "chien"}}🐕{{else}}🐈{{end}}
+                            </div>
+                        {{end}}
+
+                        <div class="carte-chien-contenu">
+
+                            <p class="carte-categorie">
+                                {{if eq .Type "chien"}}RACE CANINE{{else}}RACE FÉLINE{{end}}
+                            </p>
+
+                            <h3>{{.Name}}</h3>
+
+                            <p>
+                                <strong>Origine :</strong>
+                                {{if .Origin}}{{.Origin}}{{else}}Non renseignée{{end}}
+                            </p>
+
+                            <p>
+                                <strong>Poids :</strong>
+                                {{if .Weight}}{{.Weight}} kg{{else}}Non renseigné{{end}}
+                            </p>
+
+                            <p>
+                                <strong>Taille :</strong>
+                                {{if .Height}}{{.Height}} cm{{else}}Non renseignée{{end}}
+                            </p>
+
+                            <p>
+                                <strong>Espérance de vie :</strong>
+                                {{if .LifeSpan}}{{.LifeSpan}}{{else}}Non renseignée{{end}}
+                            </p>
+
+                        </div>
+
+                    </a>
+
+                </article>
+
+                {{else}}
+
+                <div class="aucun-resultat">
+                    <span>♡</span>
+                    <h3>Vous n'avez pas encore de favoris</h3>
+                    <p>Explorez nos catalogues et cliquez sur le cœur pour enregistrer vos races préférées.</p>
+                    <a href="/chiens">Découvrir les chiens</a>
+                    <a href="/chats">Découvrir les chats</a>
+                </div>
+
+                {{end}}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+    </footer>
+
+</body>
+</html>
