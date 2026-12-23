@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alimentation - PETCARE</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>PETCARE 🐾</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/chiens">Chiens</a>
+            <a href="/chats">Chats</a>
+            <a href="/alimentation">Alimentation</a>
+            <a href="/favoris">Mes favoris ♥</a>
+        </nav>
+    </header>
+
+    <main class="page-catalogue">
+
+        <section class="catalogue-intro">
+            <p class="surtitre">BIEN NOURRIR SON COMPAGNON</p>
+            <h2>Alimentation animale</h2>
+            <p>Découvrez les produits alimentaires pour vos animaux.</p>
+        </section>
+
+        {{if .Erreur}}
+
+            <div class="aucun-resultat">
+                <h3>Service indisponible</h3>
+                <p>{{.Erreur}}</p>
+                <a href="/alimentation">Réessayer</a>
+            </div>
+
+        {{else}}
+
+            <section class="resultats-entete">
+                <h3>Nos produits alimentaires</h3>
+                <p>{{.Total}} produits disponibles</p>
+            </section>
+
+            <div class="catalogue">
+
+                {{range .Produits}}
+
+                    <article class="carte-chien">
+
+                        {{if .ImageURL}}
+                            <img src="{{.ImageURL}}" alt="{{.Nom}}" loading="lazy">
+                        {{else}}
+                            <div class="image-indisponible">🦴</div>
+                        {{end}}
+
+                        <div class="carte-chien-contenu">
+
+                            <p class="carte-categorie">ALIMENTATION</p>
+
+                            <h3>{{.Nom}}</h3>
+
+                            <p>
+                                <strong>Marque :</strong>
+                                {{if .Marque}}
+                                    {{.Marque}}
+                                {{else}}
+                                    Non renseignée
+                                {{end}}
+                            </p>
+
+                            <p>
+                                <strong>Quantité :</strong>
+                                {{if .Quantite}}
+                                    {{.Quantite}}
+                                {{else}}
+                                    Non renseignée
+                                {{end}}
+                            </p>
+
+                            <p>
+                                <strong>Catégorie :</strong>
+                                {{if .Categories}}
+                                    {{.Categories}}
+                                {{else}}
+                                    Non renseignée
+                                {{end}}
+                            </p>
+
+                        </div>
+                    </article>
+
+                {{else}}
+
+                    <div class="aucun-resultat">
+                        <span>🦴</span>
+                        <h3>Aucun produit disponible</h3>
+                        <p>Réessayez ultérieurement.</p>
+                    </div>
+
+                {{end}}
+
+            </div>
+
+        {{end}}
+
+        <p>Données issues d'Open Pet Food Facts.</p>
+
+    </main>
+
+    <footer>
+        <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+    </footer>
+
+</body>
+</html>
