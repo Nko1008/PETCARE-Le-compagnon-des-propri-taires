@@ -1,19 +1,22 @@
 package models
 
-// Produit représente un produit alimentaire pour animaux.
 type Produit struct {
-	Code        string `json:"code"`
-	Nom         string `json:"product_name"`
-	Marque      string `json:"brands"`
-	Categories  string `json:"categories"`
-	Quantite    string `json:"quantity"`
-	Pays        string `json:"countries"`
-	Ingredients string `json:"ingredients_text"`
-	ImageURL    string `json:"image_url"`
-}
-
-// ReponseProduits représente la collection renvoyée par l'API.
-type ReponseProduits struct {
-	Total    int       `json:"count"`
-	Produits []Produit `json:"products"`
+	ID                    int      `json:"__id"`
+	Nom                   string   `json:"recette"`
+	Marque                string   `json:"marque"`
+	Animal                string   `json:"animal"`
+	Type                  string   `json:"type"`
+	Age                   string   `json:"age"`
+	TailleChien           string   `json:"taille_chien"`
+	Sterilise             *bool    `json:"sterilise"`
+	SansCereales          *bool    `json:"sans_cereales"`
+	PremierIngredient     string   `json:"premier_ingredient"`
+	Proteines             *float64 `json:"proteines_pct"`
+	MatieresGrasses       *float64 `json:"matieres_grasses_pct"`
+	Fibres                *float64 `json:"fibres_pct"`
+	Cendres               *float64 `json:"cendres_pct"`
+	Humidite              *float64 `json:"humidite_pct"`
+	Energie               *float64 `json:"energie_kcal_kg"`
+	ProteinesMatiereSeche *float64 `json:"proteines_matiere_seche_pct"`
+	DateVerification      string   `json:"verifie_le"`
 }
