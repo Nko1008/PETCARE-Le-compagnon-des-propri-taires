@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Animal.Nom}} | PETCARE</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-contenu">
+            
+       <h1>PETCARE 🐾</h1>
+
+        <nav>
+           <a href="/">Accueil</a>
+            <a href="/chiens">Chiens</a>
+            <a href="/chats">Chats</a>
+            <a href="/favoris">Mes favoris ♥</a>
+            <a href="/quiz">Quiz</a>
+            <a href="/mon-animal">Mon animal</a>
+        </nav>
+    </header>
+
+
+    <main class="detail-animal-page">
+
+        <a href="/mon-animal" class="retour-page">
+            Retour à mes animaux
+        </a>
+
+        <section class="detail-animal-header">
+
+            <span class="auth-label">Carnet personnel</span>
+
+            <h1>{{.Animal.Nom}}</h1>
+
+            <p>{{.Animal.Espece}}</p>
+
+            {{if .Animal.Race}}
+                <p>Race : {{.Animal.Race}}</p>
+            {{end}}
+
+            {{if .Animal.DateNaissance}}
+                <p>Date de naissance : {{.Animal.DateNaissance}}</p>
+            {{end}}
+
+        </section>
+
+        <section class="suivi-animal">
+
+            <h2>Suivi de santé</h2>
+
+            <div class="suivi-animal-grille">
+
+                <article class="suivi-animal-carte">
+                    <h3>Poids</h3>
+                    <p>Consultez et suivez l'évolution du poids de votre animal.</p>
+                    <a href="/poids?animal_id={{.Animal.ID}}">Accéder au suivi</a>
+                </article>
+
+                <article class="suivi-animal-carte">
+                    <h3>Vaccinations</h3>
+                    <p>Retrouvez les vaccinations enregistrées pour votre compagnon.</p>
+                    <a href="/vaccinations?animal_id={{.Animal.ID}}">Consulter</a>
+                </article>
+
+                <article class="suivi-animal-carte">
+                    <h3>Traitements</h3>
+                    <p>Gardez une trace des traitements indiqués par votre vétérinaire.</p>
+                    <a href="/traitements?animal_id={{.Animal.ID}}">Consulter</a>
+                </article>
+
+                <article class="suivi-animal-carte">
+                    <h3>Rendez-vous vétérinaires</h3>
+                    <p>Organisez et retrouvez les rendez-vous de votre animal.</p>
+                    <a href="/rendez-vous?animal_id={{.Animal.ID}}">Consulter</a>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+       <footer>
+        <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+    </footer>
+
+</body>
+</html>

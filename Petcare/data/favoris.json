@@ -2,5 +2,9 @@
     {
         "type": "chat",
         "id": "abob"
+    },
+    {
+        "type": "chien",
+        "id": "675"
     }
 ]

@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | PETCARE</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-contenu">
+        <h1>PETCARE</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/chiens">Chiens</a>
+            <a href="/chats">Chats</a>
+            <a href="/favoris">Mes favoris</a>
+            <a href="/quiz">Quiz</a>
+            <a href="/mon-animal">Mon animal</a>
+        </nav>
+    </div>
+</header>
+
+<main class="inscription-page">
+
+    <section class="inscription-introduction">
+        <span class="inscription-surtitre">VOTRE ESPACE PERSONNEL</span>
+        <h2>Heureux de vous retrouver.</h2>
+        <p>
+            Retrouvez vos compagnons, leurs informations
+            et leur carnet de santé depuis votre espace personnel.
+        </p>
+    </section>
+
+    <section class="inscription-carte">
+
+        <div class="inscription-carte-entete">
+            <span class="inscription-numero">01 / CONNEXION</span>
+            <h1>Bienvenue chez vous</h1>
+            <p>
+                Connectez-vous pour accéder à votre espace PETCARE.
+            </p>
+        </div>
+
+        <form action="/connexion" method="POST">
+
+            <div class="inscription-champ">
+                <label for="email">Adresse e-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="exemple@email.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="inscription-champ">
+                <label for="mot_de_passe">Mot de passe</label>
+                <input
+                    type="password"
+                    id="mot_de_passe"
+                    name="mot_de_passe"
+                    placeholder="Votre mot de passe"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="inscription-bouton">
+                Se connecter
+                <span>→</span>
+            </button>
+
+        </form>
+
+        <div class="inscription-separateur"></div>
+
+        <div class="inscription-footer">
+            <p>Vous n'avez pas encore de compte ?</p>
+            <a href="/inscription">Créer un compte</a>
+        </div>
+
+    </section>
+
+    <p class="inscription-bas">
+        PETCARE — Prendre soin de ceux qui comptent.
+    </p>
+
+</main>
+
+<footer>
+    <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+</footer>
+
+</body>
+</html>

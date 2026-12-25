@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un animal | PETCARE</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <main class="auth-page">
+
+        <section class="auth-card">
+
+            <span class="auth-label">Votre espace personnel</span>
+
+            <h1>Ajouter un compagnon</h1>
+
+            <p class="auth-description">
+                Renseignez les informations de votre animal
+                pour créer son profil.
+            </p>
+
+            {{if .Erreur}}
+                <p class="message-erreur">{{.Erreur}}</p>
+            {{end}}
+
+            <form action="/ajouter-animal" method="POST">
+
+                <label for="nom">Nom de votre animal</label>
+                <input
+                    type="text"
+                    id="nom"
+                    name="nom"
+                    placeholder="Exemple : Max"
+                    value="{{.Nom}}"
+                    required
+                >
+
+                <label for="espece">Espèce</label>
+                <select id="espece" name="espece" required>
+                    <option value="">Choisir une espèce</option>
+                    <option value="Chien" {{if eq .Espece "Chien"}}selected{{end}}>Chien</option>
+                    <option value="Chat" {{if eq .Espece "Chat"}}selected{{end}}>Chat</option>
+                </select>
+
+                <label for="race">Race</label>
+                <input
+                    type="text"
+                    id="race"
+                    name="race"
+                    placeholder="Exemple : Labrador"
+                    value="{{.Race}}"
+                >
+
+                <label for="date_naissance">Date de naissance</label>
+                <input
+                    type="date"
+                    id="date_naissance"
+                    name="date_naissance"
+                    value="{{.DateNaissance}}"
+                >
+
+                <button type="submit" class="auth-button">
+                    Enregistrer mon animal
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                <a href="/mon-animal">Retour à mon espace</a>
+            </div>
+
+        </section>
+
+    </main>
+       <footer>
+        <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+    </footer>
+
+</body>
+</html>

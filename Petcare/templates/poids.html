@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi du poids | PETCARE</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-contenu">
+            
+       <h1>PETCARE 🐾</h1>
+
+        <nav>
+           <a href="/">Accueil</a>
+            <a href="/chiens">Chiens</a>
+            <a href="/chats">Chats</a>
+            <a href="/favoris">Mes favoris ♥</a>
+            <a href="/quiz">Quiz</a>
+            <a href="/mon-animal">Mon animal</a>
+        </nav>
+    </header>
+
+    <main class="page-suivi">
+
+        <section class="section-introduction">
+            <span class="mon-animal-label">CARNET DE SANTÉ</span>
+
+            <h1>Suivi du poids de {{.Nom}}</h1>
+
+            <p>
+                Conservez un historique des mesures de votre compagnon
+                pour suivre l'évolution de son poids au fil du temps.
+            </p>
+        </section>
+
+        {{if .Erreur}}
+            <div class="message-erreur">
+                {{.Erreur}}
+            </div>
+        {{end}}
+
+        <section class="carte-formulaire suivi-formulaire">
+
+            <div class="suivi-formulaire-entete">
+                <span class="mon-animal-label">NOUVELLE MESURE</span>
+                <h2>Enregistrer une mesure</h2>
+                <p>Ajoutez une nouvelle donnée au carnet de santé de votre animal.</p>
+            </div>
+
+            <form action="/poids?animal_id={{.AnimalID}}" method="POST">
+
+                <div class="champ-suivi">
+                    <label for="poids">Poids de votre animal (kg)</label>
+                    <input
+                        type="number"
+                        id="poids"
+                        name="poids"
+                        min="0.01"
+                        max="1000"
+                        step="0.01"
+                        placeholder="Exemple : 12.5"
+                        required
+                    >
+                </div>
+
+                <div class="champ-suivi">
+                    <label for="date_mesure">Date de la mesure</label>
+                    <input
+                        type="date"
+                        id="date_mesure"
+                        name="date_mesure"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="bouton-suivi">
+                    Enregistrer la mesure
+                </button>
+
+            </form>
+        </section>
+
+        <section class="historique-suivi">
+
+            <div class="historique-entete">
+                <div>
+                    <span class="mon-animal-label">VOTRE SUIVI</span>
+                    <h2>Historique des mesures</h2>
+                </div>
+
+                <span class="historique-compteur">
+                    {{len .Mesures}} mesure(s)
+                </span>
+            </div>
+
+            {{if .Mesures}}
+
+                <div class="historique-poids-liste">
+
+                    {{range .Mesures}}
+
+                        <article class="historique-poids-carte">
+
+                            <div class="historique-poids-date">
+                                <span>MESURE ENREGISTRÉE</span>
+                                <p>{{.DateMesure}}</p>
+                            </div>
+
+                            <div class="historique-poids-valeur">
+                                <strong>{{.Poids}}</strong>
+                                <span>kg</span>
+                            </div>
+
+                        </article>
+
+                    {{end}}
+
+                </div>
+
+            {{else}}
+
+                <div class="message-vide">
+                    <h3>Aucune mesure enregistrée</h3>
+                    <p>
+                        Votre historique apparaîtra ici dès que vous
+                        aurez ajouté une première mesure.
+                    </p>
+                </div>
+
+            {{end}}
+
+        </section>
+
+        <div class="retour-suivi">
+            <a href="/animal?id={{.AnimalID}}" class="lien-retour">
+                Retour au profil de {{.Nom}}
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+    </footer>
+
+</body>
+</html>

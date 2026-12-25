@@ -2903,3 +2903,1362 @@ main .quiz-confidentialite { margin: 20px 0 0; font-size: 12px; text-align: cent
 .resultat-explications { margin: 18px 0; }
 
 main .quiz-confidentialite { margin: 20px auto 0; }
+
+
+/* ==========================================
+   PETCARE - ESPACE PERSONNEL
+   ========================================== */
+
+.mon-animal-page,
+.detail-animal-page,
+.page-suivi {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 65px 7% 90px;
+    text-align: left;
+}
+
+.mon-animal-introduction,
+.section-introduction {
+    max-width: 750px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.auth-label,
+.mon-animal-label {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: var(--or);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.mon-animal-introduction h1,
+.detail-animal-header h1,
+.section-introduction h1 {
+    margin-bottom: 18px;
+    color: var(--vert);
+    font: normal clamp(35px, 5vw, 52px) Georgia, serif;
+}
+
+.mon-animal-introduction p,
+.section-introduction p {
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.mon-animal-contenu,
+.suivi-animal {
+    margin-top: 45px;
+}
+
+.mon-animal-contenu h2,
+.suivi-animal h2,
+.historique-suivi h2 {
+    margin-bottom: 25px;
+    color: var(--vert);
+    font: normal 30px Georgia, serif;
+}
+
+.mon-animal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.mon-animal-actions a {
+    padding: 15px 25px;
+    background: var(--vert);
+    border: 1px solid var(--or);
+    color: var(--creme);
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.mon-animal-actions a:hover {
+    background: var(--vert-clair);
+}
+
+.animaux-personnels,
+.suivi-animal-grille,
+.grille-traitements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.animal-personnel-carte,
+.suivi-animal-carte,
+.carte-traitement {
+    padding: 28px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-top: 3px solid var(--or);
+    box-shadow: var(--ombre);
+}
+
+.animal-personnel-carte h3,
+.suivi-animal-carte h3,
+.carte-traitement h3 {
+    margin-bottom: 15px;
+    color: var(--vert);
+    font: normal 23px Georgia, serif;
+}
+
+.animal-personnel-carte p,
+.suivi-animal-carte p,
+.carte-traitement p {
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.animal-personnel-carte a,
+.suivi-animal-carte a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--vert);
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.animal-personnel-carte a:hover,
+.suivi-animal-carte a:hover {
+    color: var(--or);
+}
+
+.detail-animal-header {
+    padding: 55px 35px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-top: 3px solid var(--or);
+    text-align: center;
+    box-shadow: var(--ombre);
+}
+
+.detail-animal-header p {
+    margin: 10px 0;
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.retour-page,
+.lien-retour {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--vert);
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.retour-page:hover,
+.lien-retour:hover {
+    color: var(--or);
+}
+
+.suivi-animal {
+    padding-top: 35px;
+}
+
+.suivi-animal-carte {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.suivi-animal-carte:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(20, 45, 36, 0.12);
+}
+
+.carte-formulaire {
+    max-width: 750px;
+    margin: 0 auto 65px;
+    padding: 40px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    box-shadow: var(--ombre);
+}
+
+.carte-formulaire h2 {
+    margin-bottom: 30px;
+    color: var(--vert);
+    font: normal 29px Georgia, serif;
+}
+
+.carte-formulaire form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.carte-formulaire label {
+    margin-top: 10px;
+    color: var(--vert);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.carte-formulaire input,
+.carte-formulaire select,
+.carte-formulaire textarea {
+    width: 100%;
+    padding: 14px;
+    background: var(--creme);
+    border: 1px solid var(--bordure);
+    color: var(--texte);
+    font: 14px Arial, sans-serif;
+    outline: none;
+}
+
+.carte-formulaire input:focus,
+.carte-formulaire select:focus,
+.carte-formulaire textarea:focus {
+    border-color: var(--or);
+}
+
+.carte-formulaire textarea {
+    resize: vertical;
+}
+
+.carte-formulaire button {
+    margin-top: 20px;
+    border: none;
+}
+
+.historique-suivi {
+    margin-top: 55px;
+}
+
+.notes-traitement {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--bordure);
+}
+
+.message-vide {
+    padding: 30px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    text-align: center;
+}
+
+.message-erreur {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #fbefec;
+    border-left: 3px solid #b75b4b;
+    color: #8d3f32;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .mon-animal-page,
+    .detail-animal-page,
+    .page-suivi {
+        padding: 40px 18px 60px;
+    }
+
+    .detail-animal-header,
+    .carte-formulaire {
+        padding: 25px 20px;
+    }
+
+    .mon-animal-introduction h1,
+    .detail-animal-header h1,
+    .section-introduction h1 {
+        font-size: 34px;
+    }
+
+    .mon-animal-contenu h2,
+    .suivi-animal h2,
+    .historique-suivi h2 {
+        font-size: 26px;
+    }
+}
+
+
+/* ==========================================
+   PETCARE - SUIVI DU POIDS
+   ========================================== */
+
+.suivi-formulaire {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 45px 50px;
+    border-top: 3px solid var(--or);
+}
+
+.suivi-formulaire-entete {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.suivi-formulaire-entete h2 {
+    margin: 8px 0 12px;
+    color: var(--vert);
+    font: normal 30px Georgia, serif;
+}
+
+.suivi-formulaire-entete p {
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.carte-formulaire form {
+    gap: 20px;
+}
+
+.champ-suivi {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.champ-suivi label {
+    margin: 0;
+    color: var(--vert);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.champ-suivi input {
+    min-height: 52px;
+    padding: 15px 17px;
+    background: var(--creme);
+    border: 1px solid var(--bordure);
+    border-radius: 3px;
+    color: var(--texte);
+    font: 14px Arial, sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.champ-suivi input:focus {
+    outline: none;
+    border-color: var(--or);
+    box-shadow: 0 0 0 3px rgba(198, 166, 107, 0.12);
+}
+
+.bouton-suivi {
+    min-height: 52px;
+    margin-top: 10px;
+    padding: 15px 25px;
+    background: var(--vert);
+    border: 1px solid var(--or);
+    color: var(--creme);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background 0.2s;
+}
+
+.bouton-suivi:hover {
+    background: var(--vert-clair);
+}
+
+.historique-suivi {
+    max-width: 900px;
+    margin: 75px auto 0;
+}
+
+.historique-entete {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.historique-entete h2 {
+    margin: 8px 0 0;
+    color: var(--vert);
+    font: normal 32px Georgia, serif;
+}
+
+.historique-compteur {
+    padding: 10px 15px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    color: var(--vert);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.historique-poids-liste {
+    display: grid;
+    gap: 14px;
+}
+
+.historique-poids-carte {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 30px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-left: 3px solid var(--or);
+    box-shadow: 0 5px 18px rgba(20, 45, 36, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.historique-poids-carte:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ombre);
+}
+
+.historique-poids-date span {
+    color: var(--or);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.historique-poids-date p {
+    margin: 9px 0 0;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.historique-poids-valeur {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    color: var(--vert);
+}
+
+.historique-poids-valeur strong {
+    font: normal 35px Georgia, serif;
+}
+
+.historique-poids-valeur span {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.retour-suivi {
+    margin-top: 45px;
+    text-align: center;
+}
+
+.retour-suivi .lien-retour {
+    margin: 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--or);
+}
+
+@media (max-width: 650px) {
+    .suivi-formulaire {
+        padding: 28px 20px;
+    }
+
+    .historique-entete {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .historique-entete h2 {
+        font-size: 27px;
+    }
+
+    .historique-poids-carte {
+        padding: 20px;
+    }
+
+    .historique-poids-valeur strong {
+        font-size: 29px;
+    }
+}
+/* ==============================
+   PETCARE - SUIVI VACCINATIONS
+   ============================== */
+
+.suivi-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 40px 90px;
+}
+
+.suivi-entete {
+    margin-bottom: 45px;
+}
+
+.suivi-retour {
+    display: inline-block;
+    color: var(--vert-doux);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 40px;
+    transition: color 0.3s;
+}
+
+.suivi-retour:hover {
+    color: var(--or);
+}
+
+.suivi-surtitre {
+    display: block;
+    color: var(--or);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.suivi-entete h2 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    margin: 0 0 15px;
+}
+
+.suivi-entete > p {
+    color: var(--gris);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.suivi-grille {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.suivi-formulaire,
+.suivi-historique {
+    background: var(--blanc);
+    border: 1px solid rgba(198, 166, 107, 0.2);
+    border-radius: 8px;
+    padding: 35px;
+    box-shadow: 0 12px 35px rgba(20, 45, 36, 0.05);
+}
+
+.suivi-formulaire h3,
+.suivi-historique h3 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+    margin: 0 0 12px;
+}
+
+.suivi-description {
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.suivi-champ {
+    margin-bottom: 22px;
+}
+
+.suivi-champ label {
+    display: block;
+    color: var(--vert);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.suivi-champ input,
+.suivi-champ textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid #e4e0d6;
+    border-radius: 4px;
+    background: #fcfbf8;
+    color: var(--texte);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.suivi-champ input:focus,
+.suivi-champ textarea:focus {
+    border-color: var(--or);
+    box-shadow: 0 0 0 3px rgba(198, 166, 107, 0.12);
+}
+
+.suivi-champ textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.suivi-bouton {
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 4px;
+    background: var(--vert);
+    color: var(--creme);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.suivi-bouton:hover {
+    background: var(--vert-clair);
+    transform: translateY(-2px);
+}
+
+.suivi-historique-entete {
+    padding-bottom: 25px;
+    border-bottom: 1px solid #eee9df;
+    margin-bottom: 25px;
+}
+
+.suivi-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.vaccination-item {
+    display: flex;
+    gap: 18px;
+    padding: 22px;
+    background: #fcfbf8;
+    border: 1px solid #eee9df;
+    border-radius: 5px;
+}
+
+.vaccination-indicateur {
+    flex-shrink: 0;
+    width: 4px;
+    border-radius: 5px;
+    background: var(--or);
+}
+
+.vaccination-contenu {
+    min-width: 0;
+}
+
+.vaccination-contenu h4 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: normal;
+    margin: 0 0 13px;
+}
+
+.vaccination-contenu p {
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 6px 0;
+}
+
+.vaccination-contenu strong {
+    color: var(--vert);
+    font-weight: 600;
+}
+
+.vaccination-contenu .vaccination-notes {
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid #eee9df;
+    color: var(--texte);
+}
+
+.suivi-vide {
+    padding: 45px 25px;
+    text-align: center;
+    background: #fcfbf8;
+    border: 1px dashed #d9cfbb;
+    border-radius: 5px;
+}
+
+.suivi-vide h4 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: normal;
+    margin: 0 0 12px;
+}
+
+.suivi-vide p {
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+@media (max-width: 850px) {
+    .suivi-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .suivi-page {
+        padding: 45px 22px 65px;
+    }
+}
+
+@media (max-width: 500px) {
+    .suivi-entete h2 {
+        font-size: 32px;
+    }
+
+    .suivi-formulaire,
+    .suivi-historique {
+        padding: 24px 20px;
+    }
+
+    .vaccination-item {
+        padding: 17px;
+    }
+}
+
+/* =================================
+   PETCARE - ESPACE PERSONNEL
+   ================================= */
+
+.espace-personnel {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 55px 40px 90px;
+}
+
+/* Bandeau principal */
+
+.espace-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 340px;
+    padding: 55px 65px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: var(--vert);
+    color: var(--creme);
+    border-radius: 3px;
+}
+
+.espace-hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: 140px;
+    top: -190px;
+    border: 1px solid rgba(198, 166, 107, 0.25);
+    border-radius: 50%;
+}
+
+.espace-hero-contenu {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.espace-surtitre {
+    display: block;
+    color: var(--or);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.espace-hero h2 {
+    color: var(--creme);
+    font-family: Georgia, serif;
+    font-size: 43px;
+    line-height: 1.2;
+    font-weight: normal;
+    margin: 0 0 20px;
+}
+
+.espace-hero-contenu > p {
+    color: rgba(248, 245, 237, 0.75);
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 490px;
+    margin-bottom: 25px;
+}
+
+.espace-email {
+    display: inline-block;
+    color: var(--or-clair);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.espace-hero-decoration {
+    position: relative;
+    z-index: 1;
+    min-width: 145px;
+    padding-left: 35px;
+    border-left: 1px solid rgba(198, 166, 107, 0.5);
+}
+
+.espace-hero-decoration span {
+    display: block;
+    color: var(--or);
+    font-family: Georgia, serif;
+    font-size: 58px;
+    margin-bottom: 12px;
+}
+
+.espace-hero-decoration p {
+    color: var(--creme);
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Contenu de l'espace */
+
+.espace-contenu {
+    padding-top: 65px;
+}
+
+.espace-section-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.espace-section-entete h2 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: normal;
+    margin: 0 0 10px;
+}
+
+.espace-section-entete p {
+    color: var(--gris);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Boutons */
+
+.espace-bouton-ajout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 23px;
+    background: var(--vert);
+    color: var(--creme);
+    border: 1px solid var(--vert);
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.espace-bouton-ajout:hover {
+    background: var(--or);
+    border-color: var(--or);
+    color: var(--vert);
+}
+
+/* Cartes des animaux */
+
+.espace-animaux {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.espace-animal-carte {
+    background: var(--blanc);
+    border: 1px solid #e8e2d5;
+    border-top: 3px solid var(--or);
+    box-shadow: 0 10px 30px rgba(20, 45, 36, 0.04);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.espace-animal-carte:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(20, 45, 36, 0.09);
+}
+
+.espace-animal-haut {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    background: #f3f0e8;
+    border-bottom: 1px solid #e8e2d5;
+}
+
+.espace-animal-espece {
+    color: var(--vert);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.espace-animal-decoration {
+    color: #b7ad99;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.espace-animal-corps {
+    padding: 28px 25px;
+}
+
+.espace-animal-corps h3 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: normal;
+    margin: 0 0 7px;
+}
+
+.espace-animal-race {
+    color: var(--gris);
+    font-size: 13px;
+    margin: 0;
+}
+
+.espace-animal-separateur {
+    height: 1px;
+    background: #eee9df;
+    margin: 24px 0;
+}
+
+.espace-animal-date {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--gris);
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.espace-animal-date strong {
+    color: var(--vert);
+    font-weight: 600;
+}
+
+.espace-bouton-profil {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 17px;
+    border-top: 1px solid #eee9df;
+    color: var(--vert);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+.espace-bouton-profil:hover {
+    color: var(--or);
+}
+
+.espace-bouton-profil span {
+    font-size: 19px;
+}
+
+/* Aucun animal */
+
+.espace-vide {
+    padding: 65px 30px;
+    text-align: center;
+    background: var(--blanc);
+    border: 1px solid #e8e2d5;
+    border-top: 3px solid var(--or);
+}
+
+.espace-vide h3 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: normal;
+    margin: 0 0 15px;
+}
+
+.espace-vide p {
+    max-width: 500px;
+    margin: 0 auto 25px;
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Bas de page */
+
+.espace-bas-page {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 55px;
+    padding-top: 25px;
+    border-top: 1px solid #e8e2d5;
+}
+
+.espace-bas-page p {
+    color: var(--gris);
+    font-size: 12px;
+}
+
+.espace-deconnexion {
+    padding: 10px 0;
+    border: none;
+    background: transparent;
+    color: var(--gris);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.espace-deconnexion:hover {
+    color: #a34d42;
+}
+
+/* Connexion et inscription */
+
+.espace-choix {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding-top: 45px;
+}
+
+.espace-choix-carte {
+    padding: 40px;
+    background: var(--blanc);
+    border: 1px solid #e8e2d5;
+    border-top: 3px solid var(--or);
+}
+
+.espace-choix-carte h3 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: normal;
+    margin: 0 0 15px;
+}
+
+.espace-choix-carte p {
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.espace-choix-principal {
+    background: var(--vert);
+    border-color: var(--vert);
+    border-top-color: var(--or);
+}
+
+.espace-choix-principal h3 {
+    color: var(--creme);
+}
+
+.espace-choix-principal p {
+    color: rgba(248, 245, 237, 0.75);
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+    .espace-personnel {
+        padding: 35px 20px 60px;
+    }
+
+    .espace-hero {
+        padding: 40px 30px;
+    }
+
+    .espace-hero h2 {
+        font-size: 34px;
+    }
+
+    .espace-animaux,
+    .espace-choix {
+        grid-template-columns: 1fr;
+    }
+
+    .espace-section-entete {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 550px) {
+    .espace-hero {
+        min-height: auto;
+        padding: 35px 25px;
+    }
+
+    .espace-hero-decoration {
+        display: none;
+    }
+
+    .espace-hero h2 {
+        font-size: 30px;
+    }
+
+    .espace-choix-carte {
+        padding: 28px 23px;
+    }
+
+    .espace-bas-page {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =================================
+   PETCARE - PAGE INSCRIPTION
+   ================================= */
+
+.inscription-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 65px 25px 85px;
+}
+
+/* Introduction */
+
+.inscription-introduction {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+.inscription-surtitre {
+    display: block;
+    color: var(--or);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.inscription-introduction h2 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    line-height: 1.3;
+    margin: 0 0 15px;
+}
+
+.inscription-introduction p {
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Carte */
+
+.inscription-carte {
+    max-width: 540px;
+    margin: 0 auto;
+    background: var(--blanc);
+    border: 1px solid #e8e2d5;
+    border-top: 4px solid var(--or);
+    padding: 42px 48px;
+    box-sizing: border-box;
+    box-shadow: 0 15px 45px rgba(20, 45, 36, 0.06);
+}
+
+.inscription-carte-entete {
+    margin-bottom: 32px;
+}
+
+.inscription-numero {
+    display: block;
+    color: var(--or);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.inscription-carte-entete h1 {
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    margin: 0 0 10px;
+}
+
+.inscription-carte-entete p {
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Formulaire */
+
+.inscription-champ {
+    margin-bottom: 23px;
+}
+
+.inscription-champ label {
+    display: block;
+    color: var(--vert);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.inscription-champ input {
+    display: block;
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    border: 1px solid #e4e0d6;
+    border-radius: 3px;
+    background: #fcfbf8;
+    color: var(--texte);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.inscription-champ input::placeholder {
+    color: #aaa99f;
+}
+
+.inscription-champ input:focus {
+    border-color: var(--or);
+    box-shadow: 0 0 0 3px rgba(198, 166, 107, 0.12);
+}
+
+.inscription-aide {
+    display: block;
+    color: var(--gris);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* Bouton */
+
+.inscription-bouton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 20px;
+    margin-top: 30px;
+    border: 1px solid var(--vert);
+    border-radius: 3px;
+    background: var(--vert);
+    color: var(--creme);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.inscription-bouton:hover {
+    background: var(--vert-clair);
+    border-color: var(--vert-clair);
+}
+
+.inscription-bouton span {
+    color: var(--or-clair);
+    font-size: 20px;
+}
+
+/* Pied de carte */
+
+.inscription-separateur {
+    height: 1px;
+    background: #eee9df;
+    margin: 30px 0 23px;
+}
+
+.inscription-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.inscription-footer p {
+    color: var(--gris);
+    font-size: 12px;
+    margin: 0;
+}
+
+.inscription-footer a {
+    color: var(--vert);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.inscription-footer a:hover {
+    color: var(--or);
+}
+
+/* Bas de page */
+
+.inscription-bas {
+    text-align: center;
+    color: #aaa99f;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 35px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .inscription-page {
+        padding: 45px 18px 65px;
+    }
+
+    .inscription-introduction h2 {
+        font-size: 29px;
+    }
+
+    .inscription-carte {
+        padding: 30px 23px;
+    }
+
+    .inscription-carte-entete h1 {
+        font-size: 26px;
+    }
+}

@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon espace | PETCARE</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-contenu">
+        <h1>PETCARE</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/chiens">Chiens</a>
+            <a href="/chats">Chats</a>
+            <a href="/favoris">Mes favoris</a>
+            <a href="/quiz">Quiz</a>
+            <a href="/mon-animal">Mon animal</a>
+        </nav>
+    </div>
+</header>
+
+<main class="espace-personnel">
+
+    {{if .Connecte}}
+
+        <section class="espace-hero">
+            <div class="espace-hero-contenu">
+                <span class="espace-surtitre">VOTRE ESPACE PERSONNEL</span>
+                <h2>Bienvenue dans<br>votre univers animalier.</h2>
+                <p>
+                    Retrouvez ici toutes les informations essentielles
+                    pour prendre soin de vos compagnons.
+                </p>
+                <span class="espace-email">{{.Email}}</span>
+            </div>
+            <div class="espace-hero-decoration">
+                <span>01</span>
+                <p>Un espace pensé<br>pour eux.</p>
+            </div>
+        </section>
+
+        <section class="espace-contenu">
+
+            <div class="espace-section-entete">
+                <div>
+                    <span class="espace-surtitre">VOTRE PETITE FAMILLE</span>
+                    <h2>Mes compagnons</h2>
+                    <p>Tous vos animaux réunis au même endroit.</p>
+                </div>
+
+                <a href="/ajouter-animal" class="espace-bouton-ajout">
+                    + Ajouter un animal
+                </a>
+            </div>
+
+            {{if .Animaux}}
+
+                <div class="espace-animaux">
+
+                    {{range .Animaux}}
+
+                        <article class="espace-animal-carte">
+
+                            <div class="espace-animal-haut">
+                                <span class="espace-animal-espece">{{.Espece}}</span>
+                                <span class="espace-animal-decoration">PETCARE</span>
+                            </div>
+
+                            <div class="espace-animal-corps">
+                                <h3>{{.Nom}}</h3>
+
+                                {{if .Race}}
+                                    <p class="espace-animal-race">{{.Race}}</p>
+                                {{else}}
+                                    <p class="espace-animal-race">Race non renseignée</p>
+                                {{end}}
+
+                                <div class="espace-animal-separateur"></div>
+
+                                {{if .DateNaissance}}
+                                    <p class="espace-animal-date">
+                                        <span>Date de naissance</span>
+                                        <strong>{{.DateNaissance}}</strong>
+                                    </p>
+                                {{end}}
+
+                                <a href="/animal?id={{.ID}}" class="espace-bouton-profil">
+                                    Découvrir son profil
+                                    <span>→</span>
+                                </a>
+                            </div>
+
+                        </article>
+
+                    {{end}}
+
+                </div>
+
+            {{else}}
+
+                <div class="espace-vide">
+                    <span class="espace-surtitre">VOTRE HISTOIRE COMMENCE ICI</span>
+                    <h3>Faites une place à votre premier compagnon.</h3>
+                    <p>
+                        Ajoutez votre animal pour créer son profil et
+                        retrouver facilement ses informations,
+                        son suivi et son carnet de santé.
+                    </p>
+                    <a href="/ajouter-animal" class="espace-bouton-ajout">
+                        Ajouter mon premier animal
+                    </a>
+                </div>
+
+            {{end}}
+
+            <div class="espace-bas-page">
+                <p>Merci de faire confiance à PETCARE pour le suivi de vos compagnons.</p>
+
+                <form action="/deconnexion" method="POST">
+                    <button type="submit" class="espace-deconnexion">
+                        Se déconnecter
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+    {{else}}
+
+        <section class="espace-hero espace-hero-public">
+            <div class="espace-hero-contenu">
+                <span class="espace-surtitre">L'ESPACE DES PROPRIÉTAIRES</span>
+                <h2>Parce qu'ils méritent<br>toute votre attention.</h2>
+                <p>
+                    Un espace personnel pour centraliser les informations
+                    et le suivi de santé de vos compagnons.
+                </p>
+            </div>
+            <div class="espace-hero-decoration">
+                <span>01</span>
+                <p>Leur bien-être<br>au quotidien.</p>
+            </div>
+        </section>
+
+        <section class="espace-choix">
+
+            <article class="espace-choix-carte">
+                <span class="espace-surtitre">DÉJÀ MEMBRE ?</span>
+                <h3>Ravi de vous retrouver.</h3>
+                <p>
+                    Connectez-vous pour retrouver vos animaux
+                    et accéder à leur espace de suivi.
+                </p>
+                <a href="/connexion" class="espace-bouton-profil">
+                    Se connecter <span>→</span>
+                </a>
+            </article>
+
+            <article class="espace-choix-carte espace-choix-principal">
+                <span class="espace-surtitre">REJOIGNEZ PETCARE</span>
+                <h3>Créez votre espace personnel.</h3>
+                <p>
+                    Ajoutez vos compagnons et rassemblez
+                    leurs informations dans un seul endroit.
+                </p>
+                <a href="/inscription" class="espace-bouton-ajout">
+                    Créer mon compte
+                </a>
+            </article>
+
+        </section>
+
+    {{end}}
+
+</main>
+
+<footer>
+    <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+</footer>
+
+</body>
+</html>

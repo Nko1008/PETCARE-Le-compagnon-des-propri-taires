@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaccinations | PETCARE</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-contenu">
+        <h1>PETCARE</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/chiens">Chiens</a>
+            <a href="/chats">Chats</a>
+            <a href="/favoris">Mes favoris</a>
+            <a href="/quiz">Quiz</a>
+            <a href="/mon-animal">Mon animal</a>
+        </nav>
+    </div>
+</header>
+
+<main class="suivi-page">
+
+    <section class="suivi-entete">
+        <a href="/animal?id={{.AnimalID}}" class="suivi-retour">
+            ← Retour au profil de l'animal
+        </a>
+
+        <span class="suivi-surtitre">CARNET DE SANTÉ</span>
+        <h2>Suivi des vaccinations</h2>
+        <p>
+            Gardez une trace des vaccins de votre compagnon
+            et des prochaines dates de rappel.
+        </p>
+    </section>
+
+    {{if .Erreur}}
+        <p class="message-erreur">{{.Erreur}}</p>
+    {{end}}
+
+    <div class="suivi-grille">
+
+        <section class="suivi-formulaire">
+            <span class="suivi-surtitre">NOUVELLE ENTRÉE</span>
+            <h3>Enregistrer une vaccination</h3>
+
+            <p class="suivi-description">
+                Ajoutez les informations concernant un vaccin administré
+                à votre animal.
+            </p>
+
+            <form action="/vaccinations?animal_id={{.AnimalID}}" method="POST">
+
+                <div class="suivi-champ">
+                    <label for="nom_vaccin">Nom du vaccin</label>
+                    <input
+                        type="text"
+                        id="nom_vaccin"
+                        name="nom_vaccin"
+                        placeholder="Ex. : Vaccin antirabique"
+                        required
+                    >
+                </div>
+
+                <div class="suivi-champ">
+                    <label for="date_vaccination">Date de vaccination</label>
+                    <input
+                        type="date"
+                        id="date_vaccination"
+                        name="date_vaccination"
+                        required
+                    >
+                </div>
+
+                <div class="suivi-champ">
+                    <label for="date_rappel">Prochain rappel</label>
+                    <input
+                        type="date"
+                        id="date_rappel"
+                        name="date_rappel"
+                    >
+                </div>
+
+                <div class="suivi-champ">
+                    <label for="notes">Notes complémentaires</label>
+                    <textarea
+                        id="notes"
+                        name="notes"
+                        rows="4"
+                        placeholder="Ajoutez des informations utiles..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="suivi-bouton">
+                    Enregistrer la vaccination
+                </button>
+
+            </form>
+        </section>
+
+        <section class="suivi-historique">
+            <div class="suivi-historique-entete">
+                <div>
+                    <span class="suivi-surtitre">ARCHIVES</span>
+                    <h3>Historique des vaccinations</h3>
+                </div>
+            </div>
+
+            {{if .Vaccinations}}
+
+                <div class="suivi-liste">
+                    {{range .Vaccinations}}
+                        <article class="vaccination-item">
+
+                            <div class="vaccination-indicateur"></div>
+
+                            <div class="vaccination-contenu">
+                                <h4>{{.NomVaccin}}</h4>
+
+                                <p>
+                                    Date de vaccination :
+                                    <strong>{{.DateVaccination}}</strong>
+                                </p>
+
+                                {{if .DateRappel}}
+                                    <p>
+                                        Prochain rappel :
+                                        <strong>{{.DateRappel}}</strong>
+                                    </p>
+                                {{end}}
+
+                                {{if .Notes}}
+                                    <p class="vaccination-notes">{{.Notes}}</p>
+                                {{end}}
+                            </div>
+
+                        </article>
+                    {{end}}
+                </div>
+
+            {{else}}
+
+                <div class="suivi-vide">
+                    <h4>Aucune vaccination enregistrée</h4>
+                    <p>
+                        Les vaccinations ajoutées apparaîtront ici
+                        pour vous permettre de suivre leur historique.
+                    </p>
+                </div>
+
+            {{end}}
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+</footer>
+
+</body>
+</html>

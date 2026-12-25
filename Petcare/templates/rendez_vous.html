@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rendez-vous vétérinaires - PETCARE</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+        <div class="header-contenu">
+            
+       <h1>PETCARE 🐾</h1>
+
+        <nav>
+           <a href="/">Accueil</a>
+            <a href="/chiens">Chiens</a>
+            <a href="/chats">Chats</a>
+            <a href="/favoris">Mes favoris ♥</a>
+            <a href="/quiz">Quiz</a>
+            <a href="/mon-animal">Mon animal</a>
+        </nav>
+    </header>
+
+
+<main class="page-suivi">
+
+    <a href="/animal?id={{.AnimalID}}" class="lien-retour">
+        Retour à la fiche de {{.NomAnimal}}
+    </a>
+
+    <section class="section-introduction">
+        <p class="surtitre">SUIVI DE SANTÉ</p>
+        <h1>Rendez-vous vétérinaires</h1>
+        <p>
+            Retrouvez les rendez-vous vétérinaires de {{.NomAnimal}}
+            et conservez leur historique.
+        </p>
+    </section>
+
+    <section class="carte-formulaire">
+        <h2>Ajouter un rendez-vous</h2>
+
+        {{if .Erreur}}
+            <p class="message-erreur">{{.Erreur}}</p>
+        {{end}}
+
+        <form method="POST" action="/rendez-vous?animal_id={{.AnimalID}}">
+
+            <label for="motif">Motif du rendez-vous</label>
+            <input
+                type="text"
+                id="motif"
+                name="motif"
+                placeholder="Exemple : consultation de contrôle"
+                required
+            >
+
+            <label for="date_rendez_vous">Date</label>
+            <input
+                type="date"
+                id="date_rendez_vous"
+                name="date_rendez_vous"
+                required
+            >
+
+            <label for="heure">Heure</label>
+            <input
+                type="time"
+                id="heure"
+                name="heure"
+            >
+
+            <label for="veterinaire">Nom du vétérinaire ou de la clinique</label>
+            <input
+                type="text"
+                id="veterinaire"
+                name="veterinaire"
+                placeholder="Nom du vétérinaire"
+            >
+
+            <label for="notes">Notes complémentaires</label>
+            <textarea
+                id="notes"
+                name="notes"
+                rows="4"
+                placeholder="Informations complémentaires..."
+            ></textarea>
+
+            <button type="submit" class="bouton-principal">
+                Enregistrer le rendez-vous
+            </button>
+
+        </form>
+    </section>
+
+    <section class="historique-suivi">
+        <h2>Historique des rendez-vous</h2>
+
+        {{if .RendezVous}}
+            <div class="grille-traitements">
+
+                {{range .RendezVous}}
+                    <article class="carte-traitement">
+
+                        <h3>{{.Motif}}</h3>
+
+                        <p>
+                            <strong>Date :</strong>
+                            {{.DateRendezVous}}
+                        </p>
+
+                        {{if .Heure}}
+                            <p>
+                                <strong>Heure :</strong>
+                                {{.Heure}}
+                            </p>
+                        {{end}}
+
+                        {{if .Veterinaire}}
+                            <p>
+                                <strong>Vétérinaire :</strong>
+                                {{.Veterinaire}}
+                            </p>
+                        {{end}}
+
+                        {{if .Notes}}
+                            <p class="notes-traitement">
+                                {{.Notes}}
+                            </p>
+                        {{end}}
+
+                    </article>
+                {{end}}
+
+            </div>
+        {{else}}
+            <p class="message-vide">
+                Aucun rendez-vous enregistré pour le moment.
+            </p>
+        {{end}}
+    </section>
+
+</main>
+
+    <footer>
+        <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+    </footer>
+
+</body>
+</html>

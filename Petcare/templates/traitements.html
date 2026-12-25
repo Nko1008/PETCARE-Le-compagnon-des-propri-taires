@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traitements - PETCARE</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+ <header>
+        <div class="header-contenu">
+            <a href="/" class="logo">PETCARE</a>
+
+            <nav>
+                <a href="/">Accueil</a>
+                <a href="/chiens">Chiens</a>
+                <a href="/chats">Chats</a>
+                <a href="/favoris">Mes favoris</a>
+                <a href="/quiz">Quiz</a>
+                <a href="/mon-animal" class="nav-actif">Mon animal</a>
+            </nav>
+        </div>
+    </header>
+
+<main class="page-suivi">
+
+    <a href="/animal?id={{.AnimalID}}" class="lien-retour">
+        Retour à la fiche de {{.NomAnimal}}
+    </a>
+
+    <section class="section-introduction">
+        <p class="surtitre">SUIVI DE SANTÉ</p>
+        <h1>Les traitements de {{.NomAnimal}}</h1>
+        <p>
+            Retrouvez ici l'historique des traitements enregistrés
+            pour votre animal.
+        </p>
+    </section>
+
+    <section class="carte-formulaire">
+        <h2>Ajouter un traitement</h2>
+
+        {{if .Erreur}}
+            <p class="message-erreur">{{.Erreur}}</p>
+        {{end}}
+
+        <form method="POST" action="/traitements?animal_id={{.AnimalID}}">
+
+            <label for="nom_traitement">Nom du traitement</label>
+            <input
+                type="text"
+                id="nom_traitement"
+                name="nom_traitement"
+                placeholder="Exemple : traitement prescrit par le vétérinaire"
+                required
+            >
+
+            <label for="date_debut">Date de début</label>
+            <input
+                type="date"
+                id="date_debut"
+                name="date_debut"
+                required
+            >
+
+            <label for="date_fin">Date de fin</label>
+            <input
+                type="date"
+                id="date_fin"
+                name="date_fin"
+            >
+
+            <label for="notes">Notes complémentaires</label>
+            <textarea
+                id="notes"
+                name="notes"
+                rows="4"
+                placeholder="Informations complémentaires..."
+            ></textarea>
+
+            <button type="submit" class="bouton-principal">
+                Enregistrer le traitement
+            </button>
+
+        </form>
+    </section>
+
+    <section class="historique-suivi">
+        <h2>Historique des traitements</h2>
+
+        {{if .Traitements}}
+            <div class="grille-traitements">
+
+                {{range .Traitements}}
+                    <article class="carte-traitement">
+
+                        <h3>{{.NomTraitement}}</h3>
+
+                        <p>
+                            <strong>Début :</strong>
+                            {{.DateDebut}}
+                        </p>
+
+                        {{if .DateFin}}
+                            <p>
+                                <strong>Fin :</strong>
+                                {{.DateFin}}
+                            </p>
+                        {{else}}
+                            <p>
+                                <strong>Fin :</strong>
+                                Non renseignée
+                            </p>
+                        {{end}}
+
+                        {{if .Notes}}
+                            <p class="notes-traitement">
+                                {{.Notes}}
+                            </p>
+                        {{end}}
+
+                    </article>
+                {{end}}
+
+            </div>
+        {{else}}
+            <p class="message-vide">
+                Aucun traitement enregistré pour le moment.
+            </p>
+        {{end}}
+    </section>
+
+</main>
+
+    <footer>
+        <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+    </footer>
+
+</body>
+</html>
