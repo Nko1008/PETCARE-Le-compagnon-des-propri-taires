@@ -2,10 +2,11 @@
 package handlers
 
 import (
-	"encoding/base64"
 	"encoding/json"
 	"net/http"
-	"time"
+	"os"
+	"path/filepath"
+	"sync"
 )
 
 type Favori struct {
@@ -13,48 +14,63 @@ type Favori struct {
 	ID   string `json:"id"`
 }
 
-const nomCookieFavoris = "petcare_favoris"
+const fichierFavoris = "data/favoris.json"
 
-func LireFavoris(r *http.Request) []Favori {
-	cookie, err := r.Cookie(nomCookieFavoris)
-	if err != nil {
-		return []Favori{}
+var mutexFavoris sync.Mutex
+
+func lireFavorisFichier() ([]Favori, error) {
+	donnees, err := os.ReadFile(fichierFavoris)
+
+	if os.IsNotExist(err) {
+		return []Favori{}, nil
 	}
 
-	donnees, err := base64.RawURLEncoding.DecodeString(cookie.Value)
 	if err != nil {
-		return []Favori{}
+		return nil, err
 	}
 
 	var favoris []Favori
 
 	err = json.Unmarshal(donnees, &favoris)
 	if err != nil {
-		return []Favori{}
+		return nil, err
 	}
 
-	return favoris
+	return favoris, nil
 }
 
-func EnregistrerFavoris(w http.ResponseWriter, favoris []Favori) error {
-	donnees, err := json.Marshal(favoris)
+func enregistrerFavorisFichier(favoris []Favori) error {
+	err := os.MkdirAll(filepath.Dir(fichierFavoris), 0755)
 	if err != nil {
 		return err
 	}
 
-	valeur := base64.RawURLEncoding.EncodeToString(donnees)
+	donnees, err := json.MarshalIndent(favoris, "", "    ")
+	if err != nil {
+		return err
+	}
 
-	http.SetCookie(w, &http.Cookie{
-		Name:     nomCookieFavoris,
-		Value:    valeur,
-		Path:     "/",
-		MaxAge:   60 * 60 * 24 * 365,
-		Expires:  time.Now().AddDate(1, 0, 0),
-		HttpOnly: true,
-		SameSite: http.SameSiteLaxMode,
-	})
+	fichierTemporaire := fichierFavoris + ".tmp"
+
+	err = os.WriteFile(fichierTemporaire, donnees, 0644)
+	if err != nil {
+		return err
+	}
+
+	err = os.Rename(fichierTemporaire, fichierFavoris)
+	if err != nil {
+		os.Remove(fichierTemporaire)
+		return err
+	}
 
 	return nil
+}
+
+func LireFavoris() ([]Favori, error) {
+	mutexFavoris.Lock()
+	defer mutexFavoris.Unlock()
+
+	return lireFavorisFichier()
 }
 
 func EstFavori(favoris []Favori, typeAnimal string, id string) bool {
@@ -101,10 +117,16 @@ func GererFavori(w http.ResponseWriter, r *http.Request) {
 		retour = "/"
 	}
 
-	favoris := LireFavoris(r)
-	favoris = ModifierFavori(favoris, typeAnimal, id)
+	mutexFavoris.Lock()
 
-	err := EnregistrerFavoris(w, favoris)
+	favoris, err := lireFavorisFichier()
+	if err == nil {
+		favoris = ModifierFavori(favoris, typeAnimal, id)
+		err = enregistrerFavorisFichier(favoris)
+	}
+
+	mutexFavoris.Unlock()
+
 	if err != nil {
 		http.Error(w, "Impossible d'enregistrer le favori", http.StatusInternalServerError)
 		return

@@ -36,7 +36,11 @@ func Chats(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	favoris := LireFavoris(r)
+favoris, err := LireFavoris()
+if err != nil {
+	http.Error(w, "Impossible de lire les favoris.", http.StatusInternalServerError)
+	return
+}
 
 	recherche := strings.TrimSpace(r.URL.Query().Get("recherche"))
 	rechercheMinuscule := strings.ToLower(recherche)

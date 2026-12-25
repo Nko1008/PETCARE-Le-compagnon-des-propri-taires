@@ -22,7 +22,11 @@ type AnimalFavori struct {
 }
 
 func FavorisPage(w http.ResponseWriter, r *http.Request) {
-	favoris := LireFavoris(r)
+	favoris, err := LireFavoris()
+if err != nil {
+	http.Error(w, "Impossible de lire les favoris.", http.StatusInternalServerError)
+	return
+}
 
 	var animaux []AnimalFavori
 

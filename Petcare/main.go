@@ -26,12 +26,13 @@ func accueil(w http.ResponseWriter, r *http.Request) {
 
 func main() {
 	http.HandleFunc("/", accueil)
-	http.HandleFunc("/chats", handlers.Chats)
 	http.HandleFunc("/chiens", handlers.Chiens)
+	http.HandleFunc("/chats", handlers.Chats)
 	http.HandleFunc("/chien", handlers.DetailChien)
 	http.HandleFunc("/chat", handlers.DetailChat)
 	http.HandleFunc("/favori", handlers.GererFavori)
 	http.HandleFunc("/favoris", handlers.FavorisPage)
+	http.HandleFunc("/quiz", handlers.Quiz)
 
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 

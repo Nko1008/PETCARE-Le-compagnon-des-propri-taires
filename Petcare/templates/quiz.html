@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz -Quel animal est fait pour vous ?</title>
+  <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+
+<body>
+
+ <header>
+       <h1>PETCARE 🐾</h1>
+
+        <nav>
+           <a href="/">Accueil</a>
+            <a href="/chiens">Chiens</a>
+            <a href="/chats">Chats</a>
+            <a href="/favoris">Mes favoris ♥</a>
+            <a href="/quiz">Quiz</a>
+        </nav>
+    </header>
+
+<main class="quiz-page">
+
+    {{if not .Envoye}}
+
+    <section class="quiz-introduction">
+        <p class="surtitre">VOTRE FUTUR COMPAGNON</p>
+
+        <h1>Quel animal est fait pour vous ?</h1>
+
+        <p>
+            Répondez à quelques questions sur votre quotidien
+            et vos préférences. PETCARE vous proposera ensuite
+            trois races à découvrir.
+        </p>
+
+        <div class="quiz-informations">
+            <span>15 questions</span>
+            <span>3 recommandations</span>
+            <span>Sans inscription</span>
+        </div>
+    </section>
+
+    <section class="quiz-conteneur">
+
+        <div class="quiz-entete">
+            <p class="quiz-surtitre">VOTRE PROFIL</p>
+
+            <div class="quiz-progression">
+                <span>QUESTION {{.NumeroQuestion}} / 15</span>
+                <span>{{.Progression}} %</span>
+            </div>
+
+            <div class="quiz-barre">
+                <div
+                    class="quiz-barre-remplie"
+                    style="width: {{.Progression}}%;">
+                </div>
+            </div>
+        </div>
+
+        {{if .Erreur}}
+            <div class="quiz-erreur">
+                {{.Erreur}}
+            </div>
+        {{end}}
+
+        <form action="/quiz" method="POST">
+
+            <!-- Étape actuelle -->
+            <input type="hidden" name="etape" value="{{.Etape}}">
+
+            <!-- Conservation des réponses précédentes -->
+            {{range .ChampsCaches}}
+                <input
+                    type="hidden"
+                    name="{{.Name}}"
+                    value="{{.Value}}">
+            {{end}}
+
+            <div class="quiz-question">
+
+                <p class="question-numero">
+                    QUESTION {{.NumeroQuestion}}
+                </p>
+
+                <h2>{{.QuestionTitre}}</h2>
+
+                <p class="question-description">
+                    {{.QuestionDescription}}
+                </p>
+
+                <div class="quiz-options">
+
+                    {{range .Options}}
+
+                    <label class="quiz-option">
+
+                        <input
+                            type="radio"
+                            name="{{$.ChampActuel}}"
+                            value="{{.Value}}"
+                            {{if .Selected}}checked{{end}}
+                            required>
+
+                        <span class="option-contenu">
+                            <span class="option-titre">
+                                {{.Label}}
+                            </span>
+                        </span>
+
+                        <span class="option-cercle"></span>
+
+                    </label>
+
+                    {{end}}
+
+                </div>
+
+            </div>
+
+            <div class="quiz-navigation">
+
+                {{if gt .Etape 1}}
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="precedent"
+                        formnovalidate
+                        class="bouton-precedent">
+                        Précédent
+                    </button>
+
+                {{else}}
+
+                    <span></span>
+
+                {{end}}
+
+                {{if eq .Etape 15}}
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="terminer"
+                        class="bouton-suivant">
+                        Voir mes résultats
+                    </button>
+
+                {{else}}
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="suivant"
+                        class="bouton-suivant">
+                        Suivant
+                    </button>
+
+                {{end}}
+
+            </div>
+
+        </form>
+
+        <p class="quiz-confidentialite">
+            Vos réponses servent uniquement à établir cette sélection indicative.
+        </p>
+
+    </section>
+
+    {{end}}
+
+    {{if .Envoye}}
+
+    <section class="resultats-introduction">
+
+        <p class="surtitre">VOTRE SÉLECTION PERSONNALISÉE</p>
+
+        <h1>Les races qui pourraient vous correspondre</h1>
+
+        <p>
+            Voici les trois races les mieux classées selon vos réponses.
+            Consultez les explications pour comprendre ces recommandations.
+        </p>
+
+    </section>
+
+    {{if .Erreur}}
+
+        <div class="quiz-erreur">
+            {{.Erreur}}
+        </div>
+
+    {{else if .Resultats}}
+
+        <section class="resultats-grille">
+
+            {{range .Resultats}}
+
+            <article class="resultat-carte">
+
+                <div class="resultat-image">
+
+                    {{if .Animal.Image.URL}}
+
+                        <img
+                            src="{{.Animal.Image.URL}}"
+                            alt="{{.Animal.Name}}">
+
+                    {{else}}
+
+                        <div class="image-indisponible">
+                            Image indisponible
+                        </div>
+
+                    {{end}}
+
+                </div>
+
+                <div class="resultat-contenu">
+
+                    <p class="resultat-categorie">
+                        {{if eq .Type "chien"}}
+                            RACE CANINE
+                        {{else}}
+                            RACE FÉLINE
+                        {{end}}
+                    </p>
+
+                    <h2>{{.Animal.Name}}</h2>
+
+                    <div class="resultat-informations">
+
+                        <div>
+                            <span>Origine</span>
+
+                            <strong>
+                                {{if .Animal.Origin}}
+                                    {{.Animal.Origin}}
+                                {{else}}
+                                    Non renseignée
+                                {{end}}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Espérance de vie</span>
+
+                            <strong>
+                                {{if .Animal.LifeSpan}}
+                                    {{.Animal.LifeSpan}}
+                                {{else}}
+                                    Non renseignée
+                                {{end}}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="resultat-explications">
+
+                        <h3>Pourquoi cette race ?</h3>
+
+                        <ul>
+                            {{range .Explications}}
+                                <li>{{.}}</li>
+                            {{end}}
+                        </ul>
+
+                    </div>
+
+                    {{if eq .Type "chien"}}
+
+                        <a
+                            href="/chien?id={{.Animal.ID}}"
+                            class="bouton-detail">
+                            Découvrir cette race
+                        </a>
+
+                    {{else}}
+
+                        <a
+                            href="/chat?id={{.Animal.ID}}"
+                            class="bouton-detail">
+                            Découvrir cette race
+                        </a>
+
+                    {{end}}
+
+                </div>
+
+            </article>
+
+            {{end}}
+
+        </section>
+
+    {{else}}
+
+        <div class="quiz-erreur">
+            Aucune race n'a pu être trouvée.
+        </div>
+
+    {{end}}
+
+    <div class="recommencer-quiz">
+        <a href="/quiz" class="bouton-recommencer">
+            Recommencer le quiz
+        </a>
+    </div>
+
+    <p class="resultats-avertissement">
+        Ces recommandations sont indicatives.
+        Chaque animal possède son propre caractère et ses besoins.
+    </p>
+
+    {{end}}
+
+</main>
+
+<footer class="site-footer">
+    <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+</footer>
+
+</body>
+</html>
